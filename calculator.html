@@ -94,6 +94,12 @@ tr.b td{font-weight:700}
 <div class="leg"><b class="warn">Think carefully</b> You make a profit, but too slowly.</div>
 <div class="leg"><b class="no">Better Call Pauline</b> The numbers do not add up yet. Let’s review the concept, costs, and assumptions together.</div></div>
 </main>
+<nav class="site-return-nav" aria-label="Return to Ginger Velocity">
+<a href="./index.html" target="_top" data-nav="home">Ginger Velocity</a>
+<a href="./index.html#services" target="_top" data-nav="services">Services</a>
+<a href="./index.html#ready-concepts" target="_top" data-nav="concepts">Concepts</a>
+<a href="./index.html#contact" target="_top" data-nav="contact">Contact</a>
+</nav>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -242,6 +248,7 @@ window.addEventListener("message",function(e){if(e.source===window.parent&&e.dat
 })();
 </script>
 <style id="ginger-velocity-skin">
+.site-return-nav{max-width:1032px;margin:0 auto;padding:0 clamp(16px,3vw,44px) 28px;display:flex;flex-wrap:wrap;gap:12px 24px;font:13px/1.4 system-ui,sans-serif}.site-return-nav a{color:#d99b79;text-underline-offset:3px}
 :root{--bg:#1d1c19;--fg:#f3f0e9;--mut:#aaa59a;--card:#272520;--line:#ffffff2b;--ac:#a95732;--go:#72a17b;--fix:#c49a62;--no:#c8786f}
 :root[data-theme="dark"]{--bg:#1d1c19;--fg:#f3f0e9;--mut:#aaa59a;--card:#272520;--line:#ffffff2b;--ac:#a95732;--go:#72a17b;--fix:#c49a62;--no:#c8786f}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1c19;--fg:#f3f0e9;--mut:#aaa59a;--card:#272520;--line:#ffffff2b;--ac:#a95732;--go:#72a17b;--fix:#c49a62;--no:#c8786f}}
@@ -256,6 +263,9 @@ a.btn{border-radius:0;background:var(--ac)}a.btn.alt{color:#d99b79;border-color:
 .note{border-radius:0;background:#302b25}
 @media(max-width:650px){main{padding:22px 14px 36px}.grid{grid-template-columns:minmax(0,1fr);row-gap:12px}.grid>label{grid-template-rows:minmax(22px,auto) 46px}.want{font-size:15px;line-height:1.8}.seg button{font-size:12px;padding:9px 6px}}
 </style>
+<script>
+(()=>{const labels={en:{home:'Ginger Velocity',services:'Services',concepts:'Concepts',contact:'Contact'},ru:{home:'Ginger Velocity',services:'Услуги',concepts:'Концепции',contact:'Контакт'}};const apply=lang=>{const words=labels[lang==='ru'?'ru':'en'];document.querySelectorAll('.site-return-nav [data-nav]').forEach(link=>link.textContent=words[link.dataset.nav])};apply(document.documentElement.lang);addEventListener('message',event=>{if(event.source===parent&&event.data?.type==='gv-language')requestAnimationFrame(()=>apply(event.data.lang))})})();
+</script>
 <script>
 (()=>{const frameHeight=()=>parent.postMessage({type:'gv-calculator-height',height:document.documentElement.scrollHeight},'*');addEventListener('load',()=>{frameHeight();new ResizeObserver(frameHeight).observe(document.body)});addEventListener('input',()=>requestAnimationFrame(frameHeight));addEventListener('change',()=>requestAnimationFrame(frameHeight));})();
 </script>

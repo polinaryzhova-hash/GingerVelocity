@@ -132,6 +132,30 @@ document.addEventListener('DOMContentLoaded',()=>{
   const contact=document.getElementById('contactWa');
   if(contact)contact.onclick=e=>{e.preventDefault();openBlankContact()};
 });
+document.addEventListener('DOMContentLoaded',()=>{
+  const grid=document.querySelector('#services .service-grid');
+  if(grid&&!grid.querySelector('[data-service-draft="turnkey"]')){
+    grid.insertAdjacentHTML('afterbegin','<article class="service" data-service-draft="turnkey"><div class="num">00</div><h3>00. All-in Turnkey</h3><p>[DRAFT — TEXT PENDING]</p><p>[DRAFT — TEXT PENDING]</p><div class="price">[DRAFT — TEXT PENDING]</div></article>');
+  }
+  const applyServicePrices=()=>{
+    const ru=document.documentElement.lang==='ru';
+    const research=document.querySelector('#services [data-i="priceResearch"]');
+    const turnkey=document.querySelector('#services [data-i="turnkeyPrice"]');
+    if(research)research.textContent=ru?'от $7,000 · около 1,5 месяцев':'from $7,000 · around 1.5 months';
+    if(turnkey)turnkey.textContent=ru?'от $3,500 / мес · срок зависит от масштаба проекта':'from $3,500 / month · duration depends on build';
+  };
+  const applyPartnerBio=()=>{
+    const ru=document.documentElement.lang==='ru';
+    const bio=document.querySelector('.partner-placeholder');
+    if(!bio)return;
+    bio.innerHTML=ru
+      ?'Более 15 лет Кирилл работает там, где цена ошибки измеряется крупными суммами: от международного аудита и корпораций уровня Mars и Gazprom до позиции технического директора в банке и запуска валютных платформ. Отдельная часть его опыта: открытие юридической компании во Вьетнаме. Он контролировал процесс на месте и напрямую работал с местными партнерами, поэтому изнутри знает финансовую и правовую логику рынка.<br><br>В ресторанах легко увлечься красивыми трендами и незаметно сжечь бюджет на дорогих решениях, которые красиво выглядят в презентации, но не окупаются в работе. Кирилл выступает голосом здравого смысла в творческом процессе: он проводит стресс-тест юнит-экономики до первого вложенного доллара, вовремя подсвечивает перекосы в смете и сажает команду за стол расчетов, чтобы найти решение без потери идеи. Пока я веду переговоры с подрядчиками и отвечаю за то, чтобы гости влюбились в пространство, он следит за тем, чтобы ваш капитал был защищен, а бизнес оставался управляемым.'
+      :'For over 15 years, Kirill has worked where the cost of a mistake is measured in serious capital: from international auditing and corporations like Mars and Gazprom to serving as a bank CTO and launching currency trading platforms. A distinct chapter of his career was establishing a law firm in Vietnam. Managing the process on the ground and working directly with local partners gave him an insider\'s grasp of the market\'s financial and legal logic.<br><br>In hospitality, it is easy to get carried away by shiny trends and quietly burn through a budget on expensive choices that look great in a presentation deck but fail to pay off on the floor. Kirill acts as the voice of reason inside the creative process: he stress-tests unit economics before the first dollar is spent, flags budget imbalances early, and brings the team back to the drawing board to solve cost bottlenecks without compromising the concept. While I handle contractor negotiations and shape a space guests fall in love with, he ensures your capital stays protected and the business remains manageable.';
+  };
+  applyServicePrices();
+  applyPartnerBio();
+  document.getElementById('lang')?.addEventListener('click',()=>requestAnimationFrame(()=>{applyServicePrices();applyPartnerBio()}));
+});
 </script>
 
 <style>
