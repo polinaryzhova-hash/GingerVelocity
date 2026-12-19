@@ -54,7 +54,7 @@ tr.b td{font-weight:700}
 <div class="card">
 <p class="want">I want to open a <select id="vn"><option value="restaurant">restaurant</option><option value="bar">bar</option><option value="cafe">café</option><option value="hotel">boutique hotel</option></select> in <select id="ct"><option>Da Nang</option><option>Hoi An</option><option>Hue</option><option>Quy Nhon</option><option>Nha Trang</option><option>Da Lat</option><option>Phan Thiet</option><option>Phu Quoc</option><option>Ho Chi Minh City</option><option>Hanoi</option><option>Hai Phong</option><option>Ha Long</option><option>Sapa</option><option>Another city</option></select></p>
 <div id="city" class="city"></div><label class="currency-choice" id="currencyLabel">Display currency <select id="currency"><option value="USD">USD</option><option value="VND">VND</option><option value="RUB">RUB</option></select></label><div class="fx-meta"><span id="fxStatus" aria-live="polite">Loading reference rates…</span><a href="https://frankfurter.dev/" target="_blank" rel="noopener" id="fxSource">Rate source</a><button id="fxRefresh" type="button" title="Refresh rates" aria-label="Refresh rates">↻</button></div>
-<div class="seg"><button type="button" id="m1" class="on">I have numbers</button><button type="button" id="m2">I only have a budget</button></div>
+<div class="seg"><button type="button" id="m1">I have numbers</button><button type="button" id="m2" class="on">I only have a budget</button></div>
 <div id="plan">
 <p class="sub">My plan, per month</p>
 <div class="grid">
@@ -230,7 +230,7 @@ function renderVenueLabels(){const ru=(window.GV_LANG || document.documentElemen
 $("ct").addEventListener("change",function(){renderCity();calc()});
 renderCity();
 $("m1").addEventListener("click",function(){setMode("num")});$("m2").addEventListener("click",function(){setMode("bud")});
-calc();
+setMode("bud");
 })();
 </script>
 
