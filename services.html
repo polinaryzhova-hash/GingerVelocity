@@ -35,6 +35,10 @@ body[data-page] .nav{font-size:15px}
 @media(max-width:700px){.cookie-banner{bottom:12px;width:calc(100% - 24px);padding:14px;flex-direction:column;align-items:stretch;gap:12px}.cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cookie-actions button{min-width:0;padding:10px 8px;white-space:normal}}
 </style><style>body[data-page="services"] .services-intro-layout{align-items:start}body[data-page="services"] .services-intro-copy{margin-top:0}body[data-page="services"] .services-intro-copy .kicker{margin-top:0}body[data-page="services"] .services-brand-frame{align-self:start;margin-top:0}body[data-page="services"] .services-brand-frame img{margin-top:0}@media(max-width:850px){body[data-page="services"] .services-brand-frame{margin-left:auto;margin-right:auto}.services-intro-copy .kicker{border:0;box-shadow:none;background-image:none}.services-intro-copy .kicker:before,.services-intro-copy .kicker:after{content:none;display:none!important}}@media(max-width:850px){body[data-page="services"] .services-brand-frame{margin-left:auto;margin-right:auto}.services-intro-copy .kicker{border:0;box-shadow:none;background-image:none}.services-intro-copy .kicker:before,.services-intro-copy .kicker:after{content:none;display:none!important}}</style><link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
+<style>
+.service-grid:has(>.service-expanded-wide.is-open),.service-grid:has(>.service.is-expanded){grid-template-columns:minmax(0,1fr)}
+.service-grid:has(>.service-expanded-wide.is-open)>.service,.service-grid:has(>.service.is-expanded)>.service{grid-column:1}
+</style>
 </head>
 <body data-page="services"><header class="top"><a class="brand" href="index.html#top" aria-label="Ginger Velocity home"><img class="brand-logo" src="images/Logo/logo-dark-transparent.svg" alt="Ginger Velocity"></a><nav class="nav" id="mainNav"><a href="about.html" data-i="navAbout">About</a><a href="services.html" data-i="navServices">Services</a><a href="concepts.html" data-i="navConcepts">Concepts</a><a href="index.html#calculator" data-i="navCalc">Calculator</a><a href="about.html#projects" data-i="navProjects">Projects</a></nav><div class="tools"><button id="mobileMenu" class="menu" type="button" aria-label="Menu / Меню" aria-controls="mainNav" aria-expanded="false">☰</button><button id="lang">EN / RU</button></div></header><main id="top"><section class="section" id="services"><div class="services-intro-layout"><div class="services-intro-copy"><div class="kicker" data-i="servicesKicker">Чем могу помочь</div><h2 class="section-title" data-i="servicesTitle">От идеи до открытия.<br>От хаоса к системе.</h2><p class="copy" style="max-width:660px;font-size:18px" data-i="servicesIntro">Понятный результат для каждого этапа проекта с учётом рынка Вьетнама, продукта и людей, которые будут его создавать.</p></div><figure class="services-brand-frame"><img src="images/brand.jpeg" alt="Ginger Velocity logo on a dark background"><figcaption data-i="servicesBrandCaption">GINGER VELOCITY – BRAND ARCHIVE</figcaption></figure></div><div class="service-group"><h3 class="service-group-title" data-i="openingServicesTitle">Новое заведение</h3><div class="service-grid"><article class="service"><div class="num">01</div><h3 data-i="service1">The First Chapter · Первая глава</h3><p data-i="service1p">Вы получите оценку идеи с учётом реалий Вьетнама, разбор города или локации, ключевых рисков и конкретный следующий шаг.</p><div class="price" data-i="price100">ОТ $200 / ЧАС
 СРОК ПО СОГЛАСОВАНИЮ</div></article><article class="service"><div class="num">02</div><h3 data-i="service2">Market Odyssey · Рыночная Одиссея</h3><p data-i="service2p">Вы получите анализ рынка и конкурентов, три перспективные ниши, эскизные направления концепций и рекомендацию по формату с учётом места, бюджета и вас как основателя.</p><div class="price" data-i="priceResearch">ОТ $7,000
@@ -543,5 +547,23 @@ const FORM_ENDPOINT = '';
   new MutationObserver(()=>{const key=status.dataset.messageKey;if(key)show(status.dataset.state,key)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
-</body>
+<script>
+function openBlankContact(){
+  const form=document.querySelector('[data-contact-form]');
+  if(form){form.scrollIntoView({behavior:'smooth',block:'start'});form.querySelector('input[name="name"]')?.focus({preventScroll:true});return;}
+  try{sessionStorage.setItem('gv-contact-prefill',JSON.stringify({message:''}));}catch(error){}
+  window.location.href='index.html#contact';
+}
+function openConceptLead(button){
+  const ru=document.documentElement.lang==='ru';
+  const concept=button?.dataset?.conceptName||'';
+  const city=ru?(button?.dataset?.cityRu||''):(button?.dataset?.cityEn||'');
+  const note=ru?(button?.dataset?.noteRu||''):(button?.dataset?.noteEn||'');
+  const message=[ru?'Интересует концепция':'Concept enquiry',concept,city,note].filter(Boolean).join('\n');
+  const form=document.querySelector('[data-contact-form]');
+  if(form){const field=form.elements.namedItem('message');if(field)field.value=message;form.scrollIntoView({behavior:'smooth',block:'start'});field?.focus({preventScroll:true});return;}
+  try{sessionStorage.setItem('gv-contact-prefill',JSON.stringify({message}));}catch(error){}
+  window.location.href='index.html#contact';
+}
+</script></body>
 </html>
