@@ -292,6 +292,7 @@ window.addEventListener("message",function(e){if(e.source===window.parent&&e.dat
 </script>
 <style id="ginger-velocity-skin">
 .site-return-nav{max-width:1120px;margin:0 auto;padding:0 clamp(16px,3vw,44px) 28px;display:flex;flex-wrap:wrap;gap:12px 24px;font:13px/1.4 'IBM Plex Sans',sans-serif}.site-return-nav a{color:#d99b79;text-underline-offset:3px}.site-return-nav .calc-brand-logo{display:block;width:112px;height:62px;object-fit:contain}
+@media(max-width:650px){.site-return-nav{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;align-items:center;gap:14px 24px;text-align:center;padding:0 14px 28px}.site-return-nav>a:first-child{grid-column:1/-1;justify-self:center}}
 :root{--bg:#1d1c19;--fg:#f3f0e9;--mut:#aaa59a;--card:#272520;--line:#ffffff2b;--ac:#a95732;--go:#72a17b;--fix:#c49a62;--no:#c8786f}
 :root[data-theme="dark"]{--bg:#1d1c19;--fg:#f3f0e9;--mut:#aaa59a;--card:#272520;--line:#ffffff2b;--ac:#a95732;--go:#72a17b;--fix:#c49a62;--no:#c8786f}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1c19;--fg:#f3f0e9;--mut:#aaa59a;--card:#272520;--line:#ffffff2b;--ac:#a95732;--go:#72a17b;--fix:#c49a62;--no:#c8786f}}
