@@ -73,10 +73,10 @@ input[type=number],input[type=text]{display:block;width:100%;min-width:0;height:
 .row:last-child{border:0}.row b{text-align:right;white-space:nowrap}
 .ok{color:var(--go)}.warn{color:var(--fix)}
 .seg{display:flex;gap:8px;margin:0 0 16px}.seg button{flex:1;padding:10px 8px;font:600 14px/1.25 'IBM Plex Sans',sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--mut);cursor:pointer}.seg button.on{background:var(--ac);border-color:var(--ac);color:#fff}
-a.btn{display:block;text-align:center;background:var(--ac);color:#fff;text-decoration:none;font:600 16px 'IBM Plex Sans',sans-serif;padding:13px;border-radius:10px;margin-top:12px}
+a.btn{display:block;text-align:center;background:var(--ac);color:#fff;text-decoration:none;font:600 16px 'IBM Plex Sans',sans-serif;padding:13px;border-radius:10px;margin-top:12px}.contact-request-button{display:block;width:100%;text-align:center;font:600 16px 'IBM Plex Sans',sans-serif;padding:13px;border:0;border-radius:10px;margin-top:12px;cursor:pointer;background:var(--ac);color:#fff}.contact-request-button.alt{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 a.btn.alt{background:transparent;color:var(--ac);border:1px solid var(--ac)}
 #ctn{width:100%;margin:0 0 8px;padding:9px;font:16px 'IBM Plex Sans',sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
-.lnk{background:none;border:0;color:var(--ac);font:600 14px 'IBM Plex Sans',sans-serif;padding:0;cursor:pointer;text-decoration:underline}
+.lnk,.contact-note-cta{background:none;border:0;color:var(--ac);font:600 14px 'IBM Plex Sans',sans-serif;padding:0;cursor:pointer;text-decoration:underline}
 .currency-choice{display:flex;align-items:center;gap:9px;margin:-4px 0 4px;font:500 13px 'IBM Plex Sans',sans-serif;color:var(--mut)}.currency-choice select{margin:0;padding:5px 8px;border-radius:4px;font-size:13px}.fx-meta{display:flex;align-items:center;gap:8px;margin:0 0 14px;font:12px/1.4 'IBM Plex Sans',sans-serif;color:var(--mut)}.fx-meta a,.fx-meta button{color:var(--ac)}.fx-meta button{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;padding:0 4px}.city{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 16px;font:14px/1.45 'IBM Plex Sans',sans-serif;color:var(--mut)}.city p{margin:0 0 6px}.city p:last-child{margin:0}.city b{color:var(--fg)}.city .lc{color:var(--ac);font-weight:600}
 details{margin-top:7px;text-align:left}details summary{color:var(--ac);cursor:pointer;font-weight:600}details p{margin:7px 0 0}.note{border-left:4px solid var(--ac);background:var(--card);border-radius:8px;padding:12px 14px;margin:14px 0 0;font:15px/1.45 'IBM Plex Sans',sans-serif}
 .leg{font:15px/1.45 'IBM Plex Sans',sans-serif;margin:6px 0}.leg b{display:block}.no{color:var(--no)}
@@ -133,8 +133,8 @@ tr.b td{font-weight:700}
 <div class="card" id="budout" style="display:none"></div>
 <p class="mut" style="text-align:center;margin:16px 0 8px">You pay after we agree on the topic.</p>
 <div class="mut" id="fin" style="display:none;text-align:center;margin:0 0 8px">For investments above $200,000, my <a href='index.html#financial-defender' target='_top'>Financial Defender</a> joins the prepared call.</div>
-<a class="btn" id="b1" target="_blank" rel="noopener" href="#">Book a call · $200 / hr</a>
-<a class="btn alt" id="b2" target="_blank" rel="noopener" href="#">Book a prepared call · from $350</a>
+<button class="btn contact-request-button" id="b1" type="button">Book a call – $200 / hr</button>
+<button class="btn alt contact-request-button" id="b2" type="button">Book a prepared call – from $350</button>
 <div id="resultLegend" style="margin-top:20px"><div class="leg"><b class="ok">Looks promising</b> Projected profit meets your payback goal; validate the assumptions before committing.</div>
 <div class="leg"><b class="warn">Think carefully</b> You make a profit, but too slowly.</div>
 <div class="leg"><b class="no">Better Call Pauline</b> The numbers do not add up yet. Let’s review the concept, costs, and assumptions together.</div></div>
@@ -184,13 +184,48 @@ var CITIES={
 function renderCity(){var v=$("ct").value;
 if(v==="Another city"){$("city").innerHTML='<input id="ctn" type="text" placeholder="Type the city name"><p>We haven’t looked at this city for foreign investment yet. Thanks for the tip.</p>';$("ctn").addEventListener("input",calc);return}
 var c=CITIES[v];$("city").innerHTML='<p>'+c.t+'</p>'+(c.l?'<p class="lc">'+LOCAL+'</p>':'')}
-function wa(m){return "https://wa.me/84799496200?text="+encodeURIComponent(m)}
-var touched=false;
-var mode="num";
-function setMode(m){mode=m;$("resultLegend").style.display=m==="num"?"block":"none";$("m1").className=m==="num"?"on":"";$("m2").className=m==="bud"?"on":"";calc()}
-function prepPrice(inv){return inv>200000?Math.max(350,Math.round((inv*0.0015)/25)*25):350}
-function cityName(){var c=$("ct").value;if(c==="Another city"){var x=$("ctn");return (x&&x.value.trim())||"another city"}return c}
-function setCta(extra,inv,planMsg){const ru=(window.GV_LANG || document.documentElement.lang) === "ru";var pp=prepPrice(inv),venue=$("vn").options[$("vn").selectedIndex].text,base=(ru?"Здравствуйте, Полина! Я хочу открыть "+venue+" в городе "+cityName()+".":"Hi Pauline! I want to open a "+venue+" in "+cityName()+".")+extra;$("b1").href=wa(base+(ru?" Хочу записаться на часовую консультацию ("+consultationFee(200)+" в час).":" I would like to book a one-hour call ("+consultationFee(200)+" per hour)."));$("b1").textContent=ru?"Записаться · "+consultationFee(200)+" / час":"Book a call · "+consultationFee(200)+" / hr";$("b2").href=wa(base+(planMsg||(ru?" У меня есть материалы для отправки.":" I have materials to send."))+(ru?" Хочу записаться на подготовленную консультацию ("+consultationFee(pp)+" за первый час"+(pp>200?", с партнёром по защите капитала":"")+").":" I would like to book a prepared call ("+consultationFee(pp)+" for the first hour"+(pp>200?", with a Financial Defender":"")+")."));$("fin").style.display=inv>200000?"block":"none";$("fin").innerHTML=ru?"При инвестициях свыше "+f(200000)+" к подготовленной консультации подключается <a href='./index.html#financial-defender' target='_top'>партнёр по защите капитала</a>.":"For investments above "+f(200000)+", my <a href='./index.html#financial-defender' target='_top'>Financial Defender</a> joins the prepared call.";$("b2").textContent=ru?"Подготовленная консультация · "+consultationFee(pp):"Prepared call · "+consultationFee(pp)}function renderBud(){
+function openCalculatorContact(button){
+  const ru=(window.GV_LANG || document.documentElement.lang)==='ru';
+  const venue=$('vn').options[$('vn').selectedIndex].text;
+  const place=cityName();
+  const isBudget=mode==='bud';
+  const isQuick=button.id==='b1';
+  const callType=isQuick?(ru?'Часовая консультация':'One-hour consultation'):(ru?'Подготовленная консультация':'Prepared consultation');
+  const fee=isQuick?consultationFee(200):(button.dataset.callFee||$('b2').dataset.callFee);
+  const lines=ru?[
+    'Здравствуйте, я хочу обсудить проект.',
+    'Формат заведения: '+venue,
+    'Город: '+place,
+    'Валюта расчёта: '+window.GV_CURRENCY,
+    'Режим калькулятора: '+(isBudget?'Есть только бюджет':'Есть предварительные цифры'),
+    isBudget?'Бюджет: '+f(n('bg')):($('vn').value==='hotel'?'Данные: '+$('cv').value+' проданных номеров за ночь; цена номера '+f(n('ck'))+'; ресторан '+$('hotelGuests').value+' гостей в день; средний чек '+f(n('hotelBill')):'Исходные данные: '+$('cv').value+' гостей в день; средний чек '+f(n('ck')))+'; '+$('dy').value+' рабочих дней в месяц; себестоимость '+$('cg').value+'%; персонал '+f(n('pr'))+'; аренда '+f(n('rt'))+'; прочие расходы '+f(n('ot'))+'; стройка и оборудование '+f(n('cx')),
+    $('pm').checked?'Дополнительные данные: запуск '+f(n('mk'))+'; специалисты '+f(n('cs'))+'; аренда до открытия '+$('pn').value+' мес.; резерв на стройку '+$('cn').value+'%; желаемая окупаемость '+$('tp').value+' мес.':'',
+    'Тип консультации: '+callType+' ('+fee+')'
+  ]:[
+    'Hello, I would like to discuss a project.',
+    'Venue format: '+venue,
+    'City: '+place,
+    'Calculation currency: '+window.GV_CURRENCY,
+    'Calculator mode: '+(isBudget?'Budget only':'Preliminary figures available'),
+    isBudget?'Budget: '+f(n('bg')):($('vn').value==='hotel'?'Inputs: '+$('cv').value+' rooms sold per night; room rate '+f(n('ck'))+'; restaurant '+$('hotelGuests').value+' guests per day; average restaurant bill '+f(n('hotelBill')):'Inputs: '+$('cv').value+' guests per day; average bill '+f(n('ck')))+'; '+$('dy').value+' operating days per month; food cost '+$('cg').value+'%; labor '+f(n('pr'))+'; rent '+f(n('rt'))+'; other costs '+f(n('ot'))+'; build and equipment '+f(n('cx')),
+    $('pm').checked?'Additional inputs: launch '+f(n('mk'))+'; specialists '+f(n('cs'))+'; pre-opening rent '+$('pn').value+' months; build reserve '+$('cn').value+'%; target payback '+$('tp').value+' months':'',
+    'Consultation type: '+callType+' ('+fee+')'
+  ].filter(Boolean);
+  const subject=(ru?'Заявка из калькулятора – ':'Calculator enquiry – ')+venue;
+  const payload={type:'gv-open-contact',subject,message:lines.filter(Boolean).join('\n'),lang:ru?'ru':'en'};
+  if(window.parent!==window){window.parent.postMessage(payload,window.location.origin==='null'?'*':window.location.origin);return;}
+  try{sessionStorage.setItem('gv-contact-prefill',JSON.stringify(payload));}catch(error){}
+  window.location.href='index.html#contact';
+}
+function setCta(extra,inv,planMsg){
+  const ru=(window.GV_LANG || document.documentElement.lang)==='ru';
+  const pp=prepPrice(inv);
+  $('b1').textContent=ru?'Записаться – '+consultationFee(200)+' / час':'Book a call – '+consultationFee(200)+' / hr';
+  $('b2').textContent=ru?'Подготовленная консультация – '+consultationFee(pp):'Prepared call – '+consultationFee(pp);
+  $('b2').dataset.callFee=consultationFee(pp);
+  $('fin').style.display=inv>200000?'block':'none';
+  $('fin').innerHTML=ru?"При инвестициях свыше "+f(200000)+" к подготовленной консультации подключается <a href='./index.html#financial-defender' target='_top'>партнёр по защите капитала</a>.":"For investments above "+f(200000)+", my <a href='./index.html#financial-defender' target='_top'>Financial Defender</a> joins the prepared call.";
+}function renderBud(){
 const ru=(window.GV_LANG || document.documentElement.lang) === "ru";
 var B=n("bg"),venue=$("vn").options[$("vn").selectedIndex].text,place=cityName(),P=ru?[["Стройка и интерьер",.35],["Кухонное или барное оборудование и мебель",.20],["Депозит по аренде и лицензии",.10],["Деньги на первые 3 месяца (зарплаты и аренда, пока заведение набирает гостей)",.20],["Запуск: маркетинг и открытие",.05],["Специалисты и консультанты",.05],["Резерв на непредвиденные расходы",.05]]:[["Build and interior",.35],["Kitchen or bar equipment and furniture",.20],["Lease deposit and licenses",.10],["Cash for the first 3 months (staff and rent while the place fills up)",.20],["Launch: marketing and opening",.05],["Specialists and consultants",.05],["Spare for surprises",.05]];
 if(B<=0&&$("vn").value!=="hotel"){$("budout").innerHTML="";return}
@@ -236,7 +271,7 @@ else{v="Think carefully";c="var(--fix)";t=ru?"Прибыль есть, но ок
 var pyr=net>0?pr/net*100:0,ryr=net>0?rt/net*100:0;
 var inv=pro?upfront:cx;
 var planMsg=touched?(ru?("\nМой план: "+(hotel?(cv+" проданных номеров за ночь по "+f(ck)+", ресторан: "+hotelGuests+" гостей в день, средний чек "+f(hotelBill)):(cv+" гостей в день, средний чек "+f(ck)))+", зарплаты "+f(pr)+", аренда "+f(rt)+", прочие расходы "+f(ot)+", строительство и оборудование "+f(cx)+".\nПо расчёту: "+(v==="Looks promising"?"План выглядит перспективно":v==="Think carefully"?"Стоит всё обдумать":"Лучше звоните Полине")+". Прибыль в месяц: "+f(pro?ea:eb)+(pro?" после налога":" до налога")+". Окупаемость: "+(isFinite(pb)?(pb>60?"более 5 лет":monthCount(pb)):"пока не окупается")+".\n"):("\nMy plan: "+(hotel?(cv+" rooms sold per night at "+f(ck)+", restaurant: "+hotelGuests+" guests a day, average bill "+f(hotelBill)):(cv+" guests a day, "+f(ck)+" average bill")) +", labor "+f(pr)+", rent "+f(rt)+", other costs "+f(ot)+", build and equipment "+f(cx)+".\nThe sandbox estimates: "+v+". Profit per month: "+f(pro?ea:eb)+(pro?" (after tax)":" (before tax)")+". Time to earn the money back: "+(isFinite(pb)?(pb>60?"more than 5 years":monthCount(pb)):"not yet")+".\n")): (ru?" Я отправлю свои цифры.":" I will send my numbers.");
-setCta("",inv,planMsg);var wl=$("b2").href;
+setCta("",inv,planMsg);
 var fc=[["labor",pyr/35,"Labor takes "+Math.round(pyr)+"% of your sales (usually 25–35%)"],["rent",ryr/15,"Rent takes "+Math.round(ryr)+"% of your sales (usually up to 12–15%)"],["food",cg*100/35,"Food and drink cost "+Math.round(cg*100)+"% of your sales"],["guests",beValid&&cv>0?beg/cv:0,hotel?"You need "+Math.ceil(beg)+" rooms sold per night to cover costs, and you plan "+cv:"You need "+Math.ceil(beg)+" guests a day just to cover costs, and you plan "+cv]],best=null;
 fc.forEach(function(x){if(x[1]>1&&(!best||x[1]>best[1]))best=x});
 var focus=best?best[2]:"Profit is thin compared with the money you put in. Look at the build budget and at the average bill";
@@ -261,7 +296,7 @@ r("Build and equipment, with contingency",f(cx*(1+cn)))+r("Consultants and speci
 r("Pre-opening rent, staffing and launch",f(pre));
 if(withRunway)t3+=r("First 3 months operating reserve",f(operatingReserve));
 t3+=r(ru?"Прибыль в месяц для окупаемости за "+monthCount(tp):"Monthly profit target for a "+tp+"-month payback",tp>0?f(need):"–")+r("Total cash required to open"+(withRunway?" and cover the first 3 months":""),f(totalOpening));
-if(v==="Think carefully"){var noteCopy=ru?"Чтобы уложиться в срок окупаемости "+monthCount(tp)+", нужно немного увеличить поток гостей или средний чек. Есть практичные способы этого добиться.":"To meet a "+tp+"-month payback target, the plan needs a little more: more guests or a higher average bill. There are practical ways to get there.";var noteLink=ru?"Давайте обсудим план":"Talk it through";t3+="<div class=\"note\">"+noteCopy+" <a href=\""+wl+"\" target=\"_blank\" rel=\"noopener\">"+noteLink+"</a></div>"}
+if(v==="Think carefully"){var noteCopy=ru?"Чтобы уложиться в срок окупаемости "+monthCount(tp)+", нужно немного увеличить поток гостей или средний чек. Есть практичные способы этого добиться.":"To meet a "+tp+"-month payback target, the plan needs a little more: more guests or a higher average bill. There are practical ways to get there.";var noteLink=ru?"Давайте обсудим план":"Talk it through";t3+="<div class=\"note\">"+noteCopy+" <button type=\"button\" class=\"contact-note-cta\" data-call-fee=\""+$("b2").dataset.callFee+"\">"+noteLink+"</button></div>"}
 
 $("proout").innerHTML=t3;
 }
@@ -271,7 +306,7 @@ var TAX={restaurant:14.5,bar:17.5,cafe:14.5,hotel:14.5};
 function renderVenueLabels(){const ru=(window.GV_LANG || document.documentElement.lang) === "ru";var hotel=$("vn").value==="hotel";$("volumeLabel").childNodes[0].nodeValue=hotel?(ru?"Продано номеров за ночь":"Rooms sold per night"):(ru?"Гостей в день":"Guests per day");$("averageLabel").childNodes[0].nodeValue=hotel?(ru?"Средняя цена номера за ночь, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]:"Average room rate, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]):(ru?"Средний чек на гостя, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]:"Average bill per guest, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]);$("daysLabel").childNodes[0].nodeValue=hotel?(ru?"Рабочих ночей в месяц":"Nights open per month"):(ru?"Рабочих дней в месяц":"Days open per month");$("hotelGuestsWrap").style.display=hotel?"block":"none";$("hotelBillWrap").style.display=hotel?"block":"none";$("hotelGuestsWrap").childNodes[0].nodeValue=ru?"Гостей ресторана в день":"Restaurant guests per day";$("hotelBillWrap").childNodes[0].nodeValue=ru?"Средний чек в ресторане, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]:"Average restaurant bill, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]}$("vn").addEventListener("change",function(){$("tx").value=TAX[this.value];renderVenueLabels();calc()});renderVenueLabels();
 $("ct").addEventListener("change",function(){renderCity();calc()});
 renderCity();
-$("m1").addEventListener("click",function(){setMode("num")});$("m2").addEventListener("click",function(){setMode("bud")});
+$("m1").addEventListener("click",function(){setMode("num")});$("m2").addEventListener("click",function(){setMode("bud")});$("b1").addEventListener("click",function(){openCalculatorContact(this)});$("b2").addEventListener("click",function(){openCalculatorContact(this)});document.addEventListener("click",function(event){var button=event.target.closest(".contact-note-cta");if(button)openCalculatorContact(button)});
 setMode("bud");
 })();
 </script>
