@@ -1,10 +1,12 @@
 # Ginger Velocity
 
+Ginger Velocity is an independent hospitality consulting practice led by Polina Ryzhova (Pauline).
+
 Ginger Velocity provides hospitality consulting for restaurant, bar, cafe, and related venue projects. The work covers concept development, pre-opening and launch support, operating systems, menu and bar-program development, and consulting for existing venues.
 
 ## Geography
 
-Based in Vietnam, with work in Da Nang, Ho Chi Minh City, other Vietnamese cities, and international markets.
+Service areas: Ho Chi Minh City, Hanoi, Da Nang (Vietnam).
 
 ## Services
 
@@ -17,5 +19,6 @@ Based in Vietnam, with work in Da Nang, Ho Chi Minh City, other Vietnamese citie
 ## Contact
 
 - Email: pauline@gingerconcept.com
-- Phone: +84 799 496 200
-- Website: https://YOUR-DOMAIN/ (replace with the production domain)
+- Phone: +84799496200
+- Website: https://gingerconcept.com
+- Hours: Tue–Sat, 08:00–17:00
