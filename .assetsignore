@@ -1,0 +1,8 @@
+*
+!/*.html
+!/robots.txt
+!/sitemap.xml
+!/llms.txt
+!/contact.js
+!/images/
+!/images/**
