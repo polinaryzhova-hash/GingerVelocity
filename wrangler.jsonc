@@ -3,6 +3,9 @@
   "name": "gingervelocity",
   "main": "worker.mjs",
   "keep_vars": true,
+  "vars": {
+    "CONTACT_FROM": "pauline@gingerconcept.com"
+  },
   "compatibility_date": "2026-12-17",
   "assets": {
     "directory": ".",
