@@ -1,5 +1,5 @@
 
-window.GV_INIT_CONTACT_FORM = function initContactForm(form, { onStatus } = {}) {
+window.GV_INIT_CONTACT_FORM = function initContactForm(form, { onStatus, requireEmail = false, prefill = true } = {}) {
   const consultation = form.hasAttribute('data-consultation-form');
 
   const status = form.querySelector('[data-form-status]');
@@ -11,6 +11,7 @@ window.GV_INIT_CONTACT_FORM = function initContactForm(form, { onStatus } = {}) 
       success: 'Сообщение отправлено. Я свяжусь с вами.',
       error: 'Не удалось отправить сообщение. Попробуйте ещё раз или напишите на pauline@gingerconcept.com.',
       contact: 'Укажите электронную почту или телефон.',
+      email: 'Укажите электронную почту.',
       invalid: 'Проверьте имя, контактные данные, описание проекта и согласие на обработку данных.',
       rateLimited: 'Слишком много попыток. Попробуйте снова через минуту.',
     },
@@ -19,6 +20,7 @@ window.GV_INIT_CONTACT_FORM = function initContactForm(form, { onStatus } = {}) 
       success: 'Your message has been sent. I will be in touch.',
       error: 'The message could not be sent. Please try again or email pauline@gingerconcept.com.',
       contact: 'Enter an email address or phone number.',
+      email: 'Enter your email address.',
       invalid: 'Check your name, contact details, project description and consent.',
       rateLimited: 'Too many attempts. Please try again in a minute.',
     },
@@ -36,7 +38,7 @@ window.GV_INIT_CONTACT_FORM = function initContactForm(form, { onStatus } = {}) 
   }
 
   try {
-    const raw = consultation ? null : sessionStorage.getItem('gv-contact-prefill');
+    const raw = consultation || !prefill ? null : sessionStorage.getItem('gv-contact-prefill');
     if (raw) {
       const prefill = JSON.parse(raw);
       if (prefill.name) name.value = prefill.name;
@@ -51,8 +53,8 @@ window.GV_INIT_CONTACT_FORM = function initContactForm(form, { onStatus } = {}) 
     event.preventDefault();
     if (submit.disabled) return;
 
-    const missingContact = !email.value.trim() && !phone.value.trim();
-    email.setCustomValidity(missingContact ? messages[language()].contact : '');
+    const missingContact = !email.value.trim() && (requireEmail || !phone.value.trim());
+    email.setCustomValidity(missingContact ? messages[language()][requireEmail ? 'email' : 'contact'] : '');
     if (!form.reportValidity() || !name.value.trim() || !message.value.trim()) {
       show('error', missingContact ? 'contact' : 'invalid');
       return;
