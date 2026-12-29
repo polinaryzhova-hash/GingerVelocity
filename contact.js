@@ -1,7 +1,6 @@
 
-(() => {
-  const form = document.querySelector('[data-contact-form]');
-  if (!form) return;
+window.GV_INIT_CONTACT_FORM = function initContactForm(form, { onStatus } = {}) {
+  const consultation = form.hasAttribute('data-consultation-form');
 
   const status = form.querySelector('[data-form-status]');
   const submit = form.querySelector('[type="submit"]');
@@ -24,7 +23,8 @@
       rateLimited: 'Too many attempts. Please try again in a minute.',
     },
   };
-  const language = () => document.documentElement.lang === 'ru' ? 'ru' : 'en';
+  const languageRoot = form.closest('[lang]') || document.documentElement;
+  const language = () => languageRoot.lang === 'ru' ? 'ru' : 'en';
   let messageKey;
 
   function show(state, key) {
@@ -32,10 +32,11 @@
     status.dataset.state = state;
     messageKey = key;
     status.textContent = key ? messages[language()][key] : '';
+    if (onStatus) onStatus(state, key);
   }
 
   try {
-    const raw = sessionStorage.getItem('gv-contact-prefill');
+    const raw = consultation ? null : sessionStorage.getItem('gv-contact-prefill');
     if (raw) {
       const prefill = JSON.parse(raw);
       if (prefill.name) name.value = prefill.name;
@@ -58,6 +59,9 @@
     }
 
     const data = new FormData(form);
+    if (consultation) {
+      for (const field of ['name', 'email', 'phone']) data.set(field, data.get(field).trim());
+    }
     submit.disabled = true;
     form.setAttribute('aria-busy', 'true');
     show('sending', 'sending');
@@ -91,5 +95,11 @@
   }
   new MutationObserver(() => {
     if (messageKey) show(form.dataset.state, messageKey);
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }).observe(languageRoot, { attributes: true, attributeFilter: ['lang'] });
+  return () => show('', undefined);
+};
+
+(() => {
+  const form = document.querySelector('[data-contact-form]');
+  if (form) window.GV_INIT_CONTACT_FORM(form);
 })();
