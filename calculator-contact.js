@@ -42,6 +42,38 @@
     },
   };
 
+  const inputLabels = {
+    ru: {
+      cv: 'Гостей в день', ck: 'Средний чек на гостя', dy: 'Рабочих дней в месяц',
+      cg: 'Себестоимость еды и напитков, % от выручки', pr: 'Фонд оплаты труда в месяц',
+      rt: 'Аренда в месяц', ot: 'Прочие расходы в месяц (коммунальные услуги, реклама, лицензии, ремонт)',
+      cx: 'Стройка и оборудование, разово', hotelGuests: 'Гостей ресторана в день',
+      hotelBill: 'Средний чек в ресторане', pm: 'У меня есть больше данных',
+      mk: 'Бюджет на запуск (реклама, мероприятие)', cs: 'Бюджет на консультантов и специалистов',
+      pn: 'Месяцев аренды до открытия', cn: 'Резерв на непредвиденные расходы при строительстве, %',
+      tp: 'Желаемый срок возврата инвестиций, месяцев', tx: 'Налог на прибыль, %',
+      iv: 'В цены меню включён НДС',
+    },
+    en: {
+      cv: 'Guests per day', ck: 'Average bill per guest', dy: 'Days open per month',
+      cg: 'Food and drink cost, % of sales', pr: 'Labor cost per month',
+      rt: 'Rent per month', ot: 'Everything else per month (utilities, ads, licenses, repairs)',
+      cx: 'Build and equipment, one time', hotelGuests: 'Restaurant guests per day',
+      hotelBill: 'Average restaurant bill', pm: 'I have more information',
+      mk: 'Budget for the launch (ads, opening event)', cs: 'Budget for consultants and specialists',
+      pn: 'Months of rent I’ll pay before opening', cn: 'Spare money for build surprises, %',
+      tp: 'Desired payback period, months', tx: 'Profit tax, %',
+      iv: 'VAT included in menu prices',
+    },
+  };
+  function inputLabel(input, snapshot, language) {
+    const labels = inputLabels[language === 'ru' ? 'ru' : 'en'];
+    if (input.id === 'cv') return snapshot.forecast?.hotel ? (language === 'ru' ? 'Продано номеров за ночь' : 'Rooms sold per night') : labels.cv;
+    if (input.id === 'ck') return snapshot.forecast?.hotel ? (language === 'ru' ? 'Средняя цена номера за ночь' : 'Average room rate') : labels.ck;
+    if (input.id === 'dy') return snapshot.forecast?.hotel ? (language === 'ru' ? 'Рабочих ночей в месяц' : 'Nights open per month') : labels.dy;
+    return labels[input.id] || input.label.replace(/,\s*[$₫₽]$/, '');
+  }
+
   const calculator = document.querySelector("#fullCalculator");
   const main = document.querySelector("main");
   const embedded = window.parent !== window && new URLSearchParams(location.search).has('embedded');
@@ -211,7 +243,7 @@ html:has(.gv-consultation:modal) { overflow: hidden; scrollbar-gutter: stable; }
       line(labels.venue, marked(venue, snapshot.venueDefault)),
       line(labels.city, city ? marked(city, snapshot.cityDefault) : labels.blank),
       line(labels.currency, marked(currency, snapshot.currencyDefault)),
-      ...inputs.map(input => line(input.label.replace(/,\s*[$₫₽]$/, ''), inputText(input))),
+      ...inputs.map(input => line(inputLabel(input, snapshot, language), inputText(input))),
     ];
     const results = [];
     if (forecast) {
