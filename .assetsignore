@@ -1,5 +1,9 @@
 *
-!/*.html
+!/index.html
+!/about.html
+!/services.html
+!/concepts.html
+!/calculator.html
 !/favicon.ico
 !/robots.txt
 !/sitemap.xml
@@ -9,3 +13,5 @@
 !/calculator-contact.js
 !/images/
 !/images/**
+images/**/*.html
+images/**/*.htm

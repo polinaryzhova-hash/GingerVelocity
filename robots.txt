@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace YOUR-DOMAIN with the production domain before deployment.
-Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://gingerconcept.com/sitemap.xml

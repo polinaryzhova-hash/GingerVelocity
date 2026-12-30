@@ -18,4 +18,11 @@ Based in Vietnam, with work in Da Nang, Ho Chi Minh City, other Vietnamese citie
 
 - Email: pauline@gingerconcept.com
 - Phone: +84 799 496 200
-- Website: https://YOUR-DOMAIN/ (replace with the production domain)
+- Website: https://gingerconcept.com/
+
+## Site pages
+
+- [About Pauline and selected projects](https://gingerconcept.com/about)
+- [Consulting services](https://gingerconcept.com/services)
+- [Ready-made concepts](https://gingerconcept.com/concepts)
+- [Venue planning calculator](https://gingerconcept.com/calculator)
