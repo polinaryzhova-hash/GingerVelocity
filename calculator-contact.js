@@ -153,6 +153,11 @@ html:has(.gv-consultation:modal) { overflow: hidden; scrollbar-gutter: stable; }
 .gv-consultation form[data-state=error] [data-form-status] { color: #83331d; }
 .gv-consultation form[data-state=success] [data-enquiry-body] { display: none; }
 .gv-consultation :focus-visible { outline: 2px solid var(--dialog-accent); outline-offset: 2px; }
+@media (max-width: 700px), (max-height: 520px) {
+  .gv-consultation { scroll-padding-top: 44px; }
+  .gv-consultation [data-dialog-toolbar] { position: sticky; top: 0; z-index: 1; background: var(--dialog-paper); }
+  .gv-consultation [data-dialog-toolbar] button { position: static; display: block; width: 38px; height: 38px; margin-left: auto; }
+}
 @media(max-width:520px) {
   .gv-consultation .gv-consultation-fields { grid-template-columns: minmax(0, 1fr); }
 }
@@ -163,7 +168,7 @@ html:has(.gv-consultation:modal) { overflow: hidden; scrollbar-gutter: stable; }
   dialog.className = 'gv-consultation';
   dialog.setAttribute('aria-labelledby', 'gv-consultation-title');
   dialog.innerHTML = String.raw`
-<button type="button" data-close autofocus>×</button>
+<div data-dialog-toolbar><button type="button" data-close autofocus>×</button></div>
 <h2 id="gv-consultation-title" data-copy="title"></h2>
 <p data-service></p>
 <p data-summary></p>

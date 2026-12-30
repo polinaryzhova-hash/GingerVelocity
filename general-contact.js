@@ -40,7 +40,7 @@
   if (dialog) {
     dialog.id = 'gv-contact-dialog';
     dialog.setAttribute('aria-labelledby', 'gv-contact-title');
-    dialog.innerHTML = '<button type="button" data-close autofocus>×</button><h2 id="gv-contact-title" data-contact-copy="title"></h2>';
+    dialog.innerHTML = '<div data-dialog-toolbar><button type="button" data-close autofocus>×</button></div><h2 id="gv-contact-title" data-contact-copy="title"></h2>';
     document.body.append(dialog);
   }
 
@@ -192,6 +192,11 @@
     #gv-contact-dialog form[data-state=error] [data-form-status] { color: #83331d; }
     #gv-contact-dialog form[data-state=success] .gv-contact-fields { display: none; }
     #gv-contact-dialog :focus-visible { outline: 2px solid var(--dialog-accent); outline-offset: 2px; }
+    @media (max-width: 700px), (max-height: 520px) {
+      #gv-contact-dialog { scroll-padding-top: 44px; }
+      #gv-contact-dialog [data-dialog-toolbar] { position: sticky; top: 0; z-index: 1; background: var(--dialog-paper); }
+      #gv-contact-dialog [data-dialog-toolbar] button { position: static; display: block; width: 38px; height: 38px; margin-left: auto; }
+    }
     @media(max-width:520px) {
       #gv-contact-dialog .gv-contact-fields { grid-template-columns: minmax(0, 1fr); }
     }
