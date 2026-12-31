@@ -25,7 +25,7 @@
       standard: 'Standard consultation', prepared: 'Prepared consultation',
       hourly: 'per hour', firstHour: 'for the first hour', fee: 'Fee',
       budget: 'I only have a budget', numbers: 'I have numbers',
-      venue: 'Venue type', city: 'City', currency: 'Currency', mode: 'Calculator mode',
+      venue: 'Venue type', city: 'City', currency: 'Currency', mode: 'Sandbox mode',
       inputs: 'Inputs', forecast: 'Calculation forecast',
       beforeTax: 'Monthly profit before tax', afterTax: 'Monthly profit after tax',
       breakEven: 'Break-even', guests: 'guests per day', rooms: 'rooms per night',

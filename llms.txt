@@ -25,4 +25,4 @@ Based in Vietnam, with work in Da Nang, Ho Chi Minh City, other Vietnamese citie
 - [About Pauline and selected projects](https://gingerconcept.com/about)
 - [Consulting services](https://gingerconcept.com/services)
 - [Ready-made concepts](https://gingerconcept.com/concepts)
-- [Venue planning calculator](https://gingerconcept.com/calculator)
+- [Venue Planning Sandbox](https://gingerconcept.com/calculator)

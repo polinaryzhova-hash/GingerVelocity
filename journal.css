@@ -1,0 +1,137 @@
+@font-face{font-family:Newsreader;src:url('journal-fonts/newsreader-latin-standard-normal.woff2') format('woff2');font-display:swap;font-weight:200 800}
+@font-face{font-family:Literata;src:url('journal-fonts/literata-cyrillic-standard-normal.woff2') format('woff2');font-display:swap;font-weight:200 900}
+body[data-page="journal"] {
+  --ink:#181816;
+  --paper:#F5F2EB;
+  --rule:#18181645;
+  --display:'Newsreader','Literata',Georgia,serif;
+  display:flex;
+  flex-direction:column;
+  min-height:100svh;
+}
+main {
+  flex:1;
+  width:min(90%,1450px);
+  margin:0 auto;
+  padding:clamp(38px,4.5vw,74px) 0 clamp(70px,8vw,128px);
+}
+main h1, main h2, main p, .sections {margin:0}
+main h1,main h2,summary .headline {
+  font:400 1em/1.03 var(--display);
+  letter-spacing:-.032em;
+  text-wrap:balance;
+}
+.masthead,.spread {
+  display:grid;
+  grid-template-columns:minmax(0,2.1fr) minmax(292px,1fr);
+  gap:clamp(28px,4vw,70px);
+}
+.masthead {align-items:end;margin-bottom:24px}
+main h1 {font-size:clamp(102px,12.8vw,206px);line-height:.87;letter-spacing:-.045em}
+:lang(ru) main h1 {font-size:clamp(78px,10.6vw,170px);line-height:1.12}
+.masthead p,.intro,.lead,article p {font-size:clamp(16px,1.23vw,20px);line-height:1.5;text-wrap:pretty}
+.masthead p {max-width:38ch;padding-bottom:8px}
+.sections,.credit,.stamp {
+  display:flex;
+  align-items:center;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:500;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+.sections {
+  list-style:none;
+  justify-content:space-between;
+  padding:14px 0;
+  border-block:1px solid var(--ink);
+}
+.sections a,article a {text-underline-offset:4px}
+.sections a {text-decoration:none}
+.sections a:hover {text-decoration:underline}
+.sections a::after {content:' ↘';color:var(--orange)}
+.spread {margin-top:clamp(28px,3vw,48px)}
+.cover {width:100%;aspect-ratio:1.66;object-fit:cover;object-position:50% 54%;display:block}
+.credit {gap:12px;margin:24px 0 12px}
+.credit span:first-child,.stamp span:first-child {color:var(--orange)}
+.credit span+span::before {content:'';display:inline-block;width:32px;border-top:1px solid var(--rule);vertical-align:middle;margin-right:12px}
+#feature-title {font-size:clamp(54px,6.2vw,106px)}
+.lead {margin-top:14px}
+#legal-watch {border-left:1px solid var(--rule);padding-left:clamp(22px,2.8vw,48px);scroll-margin-top:24px}
+#watch-title {font-size:clamp(38px,3.8vw,64px);margin:.1em 0 .35em}
+.intro,article p {font-size:clamp(15px,1.1vw,18px)}
+.filters {display:flex;flex-wrap:wrap;column-gap:clamp(12px,1.3vw,24px);border-bottom:1px solid var(--ink);margin-top:18px}
+.filters button {border:none;padding:12px 0;background:none;font-size:14px;color:inherit;cursor:pointer}
+.filters button[aria-pressed=true],.filters button:hover {color:var(--orange);text-decoration:underline;text-underline-offset:5px}
+.caption {color:#605d57;padding-top:22px;font-size:15px}
+#feed article {border-bottom:1px solid var(--rule);scroll-margin-top:24px;overflow-wrap:anywhere}
+summary {list-style:none;cursor:pointer;padding:22px 0}
+summary::-webkit-details-marker {display:none}
+.stamp {justify-content:space-between;gap:10px;font-size:11px;margin-bottom:12px}
+.headline {display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+summary .headline {font-size:clamp(24px,2.1vw,36px);line-height:1.14;letter-spacing:-.025em}
+.headline::after {content:'+';font:400 22px/1 Arial;color:var(--orange)}
+details[open] .headline::after {content:'−'}
+details[open] summary {padding-bottom:14px}
+article p {margin-bottom:14px}
+article .meta,article .dates {font-size:14px;color:#595750}
+.references {display:flex;flex-wrap:wrap;gap:12px 20px;padding:4px 0 24px;font-size:14px}
+.source {color:var(--orange)}
+@media(max-width:850px){
+  .masthead,.spread {grid-template-columns:minmax(0,1fr)}
+  .masthead {gap:18px}
+  .masthead p {max-width:52ch;padding:0}
+  main h1 {font-size:min(24vw,146px)}
+  :lang(ru) main h1 {font-size:min(19vw,118px)}
+  #legal-watch {border:0;border-top:1px solid var(--ink);padding:30px 0 0;margin-top:12px}
+  .sections {font-size:11px;letter-spacing:.065em}
+  .cover {aspect-ratio:1.5}
+}
+@media(max-width:650px){
+  .sections {display:grid;grid-template-columns:auto auto;gap:12px 6px;font-size:clamp(9px,2.65vw,12px)}
+  .sections li:nth-child(even) {text-align:right}
+  .cover {aspect-ratio:1.15;object-position:65% center}
+  .credit {margin-top:18px;font-size:11px}
+  .filters {column-gap:20px}
+}
+
+@media(max-width:850px){
+  .nav{display:none}
+}
+@media(max-width:540px){
+  .top{padding:17px 18px}
+  .footer{flex-direction:column;align-items:flex-start;gap:12px}
+}
+
+
+/* Journal features */
+.feature-link {display:block;text-decoration:none}
+.feature-link:hover h2,.story-back:hover,.bibliography a:hover {color:var(--orange)}
+.story-back {display:inline-block;font-size:15px;color:var(--orange);text-decoration:underline;text-underline-offset:5px}
+.feature-link .story-back {margin-top:18px}
+#market-notes {scroll-margin-top:24px}
+#feature-title {font-size:clamp(40px,5vw,82px);line-height:1.08}
+.story {max-width:1120px}
+html[lang="en"] .story span[lang="ru"],html[lang="ru"] .story span[lang="en"] {display:none}
+.story header {border-bottom:1px solid var(--rule);padding-bottom:clamp(22px,3vw,42px)}
+.story .credit {margin:clamp(40px,5vw,76px) 0 22px}
+.story h1,html[lang="ru"] .story h1 {font-size:clamp(40px,7.4vw,110px);line-height:1.05;letter-spacing:-.037em}
+.story .byline {margin-top:26px;font-size:15px;line-height:1.65;color:#554d44}
+.story-copy {max-width:730px;margin:clamp(28px,4vw,56px) auto 0}
+.story-copy p {font-size:clamp(17px,1.48vw,20px);line-height:1.65;margin:0 0 1.15em}
+.story-copy .opening {font:400 clamp(23px,2.3vw,32px)/1.42 var(--display);letter-spacing:-.012em}
+.story-copy h2 {font-size:clamp(30px,3.2vw,47px);letter-spacing:-.024em;line-height:1.18;margin:1.65em 0 .6em}
+.story-copy .signature {margin-top:2em;color:var(--orange);font-size:16px;font-weight:500}
+.bibliography {margin:48px 0 32px;border-block:1px solid var(--rule);padding:32px 0}
+.bibliography h2 {font-size:32px;margin-top:0}
+.bibliography p,.bibliography li {font-size:16px;line-height:1.55}
+.bibliography ol {padding-left:1.6em;margin-bottom:0}
+.bibliography li {padding-left:.3em;margin-top:12px}
+.bibliography li::marker {color:var(--orange)}
+.bibliography a {text-decoration-color:var(--rule);text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:540px){
+  .story .byline {font-size:14px;margin-top:18px}
+  .story .credit,.feature-link .credit {font-size:10px;letter-spacing:.06em;flex-wrap:wrap}
+  .story-copy h2 {font-size:clamp(26px,7vw,32px)}
+  .story-copy .opening {font-size:22px}
+}

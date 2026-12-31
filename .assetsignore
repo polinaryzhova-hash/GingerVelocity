@@ -3,6 +3,11 @@
 !/about.html
 !/services.html
 !/concepts.html
+!/journal.html
+!/journal-quy-nhon.html
+!/journal.js
+!/journal.css
+!/legal-watch.js
 !/calculator.html
 !/favicon.ico
 !/robots.txt
@@ -17,3 +22,6 @@
 !/images/**
 images/**/*.html
 images/**/*.htm
+
+!/journal-fonts/
+!/journal-fonts/**
