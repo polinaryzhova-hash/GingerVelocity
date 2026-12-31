@@ -124,6 +124,13 @@
   const clearStatus = window.GV_INIT_CONTACT_FORM(form, {
     requireEmail: true,
     prefill: !dialog,
+    confirmation: {
+      copy: {
+        ru: () => ['Спасибо, что рассказали о вашем проекте!', 'Я прочитаю ваше сообщение и скоро свяжусь с вами лично.'],
+        en: () => ['Thank you for telling me about your project!', 'I’ll read your message and get in touch personally.'],
+      },
+      hide: [inline?.closest('#contact')?.querySelector('.contact-intro')],
+    },
     onStatus(next, key) {
       if (state === 'sending' && next === 'error') failed = true;
       if (next === 'success') failed = false;
@@ -190,7 +197,6 @@
     #gv-contact-dialog [data-form-status] { margin: 0; }
     #gv-contact-dialog [data-form-status]:not(:empty) { margin: 10px 0; }
     #gv-contact-dialog form[data-state=error] [data-form-status] { color: #83331d; }
-    #gv-contact-dialog form[data-state=success] .gv-contact-fields { display: none; }
     #gv-contact-dialog :focus-visible { outline: 2px solid var(--dialog-accent); outline-offset: 2px; }
     @media (max-width: 700px), (max-height: 520px) {
       #gv-contact-dialog { scroll-padding-top: 44px; }

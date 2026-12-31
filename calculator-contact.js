@@ -151,7 +151,6 @@ html:has(.gv-consultation:modal) { overflow: hidden; scrollbar-gutter: stable; }
 .gv-consultation button:disabled { opacity: .65; cursor: wait; }
 .gv-consultation [data-form-status]:not(:empty) { margin-top: 10px; }
 .gv-consultation form[data-state=error] [data-form-status] { color: #83331d; }
-.gv-consultation form[data-state=success] [data-enquiry-body] { display: none; }
 .gv-consultation :focus-visible { outline: 2px solid var(--dialog-accent); outline-offset: 2px; }
 @media (max-width: 700px), (max-height: 520px) {
   .gv-consultation { scroll-padding-top: 44px; }
@@ -211,6 +210,13 @@ html:has(.gv-consultation:modal) { overflow: hidden; scrollbar-gutter: stable; }
   let pagePosition;
 
   const clearStatus = window.GV_INIT_CONTACT_FORM(form, {
+    confirmation: {
+      copy: {
+        ru: () => ['Спасибо, что поделились данными о вашем проекте!', 'Я ознакомлюсь с ними и свяжусь с вами лично, чтобы согласовать консультацию.'],
+        en: () => ['Thank you for sharing your project details!', 'I’ll review them and get in touch personally to arrange your consultation.'],
+      },
+      hide: [...dialog.querySelectorAll('[data-service], [data-summary], [data-results]')],
+    },
     onStatus(state, key) {
       const sending = state === 'sending';
       close.disabled = sending;

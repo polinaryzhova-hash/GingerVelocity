@@ -307,7 +307,6 @@ html:has(#concept-enquiry:modal) { overflow: hidden; scrollbar-gutter: stable; }
 #concept-enquiry :focus-visible { outline: 2px solid #963f21; outline-offset: 2px; }
 #concept-enquiry [data-form-status]:not(:empty) { margin-top: 12px; }
 #concept-enquiry form[data-state=error] [data-form-status] { color: #83331d; }
-#concept-enquiry form[data-state=success] [data-lead-fields] { display: none; }
 @media (max-width: 520px) {
   #concept-enquiry [data-lead-fields] { grid-template-columns: minmax(0, 1fr); }
 }
@@ -389,7 +388,7 @@ html:has(#concept-enquiry:modal) { overflow: hidden; scrollbar-gutter: stable; }
       consent: 'Я соглашаюсь с политикой конфиденциальности', privacyTitle: 'Политика конфиденциальности',
       privacyCopy: 'Контактные данные и заявка используются только для ответа на ваше обращение.',
       send: 'Отправить заявку', retry: 'Повторить отправку',
-      sending: 'Отправляем заявку…', success: 'Заявка отправлена. Я свяжусь с вами.',
+      sending: 'Отправляем заявку…',
       error: 'Не удалось отправить заявку. Попробуйте ещё раз.',
       invalid: 'Не удалось принять заявку. Проверьте заполненные поля и повторите отправку.',
       rateLimited: 'Слишком много попыток. Попробуйте снова через минуту.',
@@ -412,7 +411,7 @@ html:has(#concept-enquiry:modal) { overflow: hidden; scrollbar-gutter: stable; }
       consent: 'I agree to the privacy policy', privacyTitle: 'Privacy policy',
       privacyCopy: 'Your contact details and enquiry are used only to respond to your request.',
       send: 'Send enquiry', retry: 'Retry sending',
-      sending: 'Sending your enquiry…', success: 'Your enquiry has been sent. I will be in touch.',
+      sending: 'Sending your enquiry…',
       error: 'Your enquiry could not be sent. Please try again.',
       invalid: 'Your enquiry could not be accepted. Check the fields and try again.',
       rateLimited: 'Too many attempts. Please try again in a minute.',
@@ -524,11 +523,18 @@ html:has(#concept-enquiry:modal) { overflow: hidden; scrollbar-gutter: stable; }
     clearStatus = window.GV_INIT_CONTACT_FORM(form, {
       requireEmail: true,
       prefill: false,
+      confirmation: {
+        copy: {
+          ru: () => ['Спасибо за интерес к ' + concepts[key].name + '!', 'Я ознакомлюсь с вашей заявкой и свяжусь с вами лично, чтобы договориться о презентации.'],
+          en: () => ['Thank you for your interest in ' + concepts[key].name + '!', 'I’ll review your enquiry and get in touch personally to arrange your presentation.'],
+        },
+        hide: [conceptName, capital, dialog.querySelector('[data-lead-guidance]')],
+      },
       onStatus(next, responseKey) {
         if (state === 'sending' && next === 'error') retry = true;
         if (next === 'success' || !next) retry = false;
         state = next;
-        if (!invalidField) statusKey = responseKey;
+        if (!invalidField) statusKey = next === 'success' ? null : responseKey;
         const sending = next === 'sending';
         for (const field of [...editable, close]) field.disabled = sending;
         updateBudgetFields();

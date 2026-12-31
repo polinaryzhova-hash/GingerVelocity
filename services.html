@@ -318,7 +318,6 @@ html:has(.service-enquiry:modal) { overflow: hidden; scrollbar-gutter: stable; }
 .service-enquiry :focus-visible { outline: 2px solid #963f21; outline-offset: 2px; }
 .service-enquiry [data-form-status]:not(:empty) { margin-top: 12px; }
 .service-enquiry form[data-state=error] [data-form-status] { color: #83331d; }
-.service-enquiry form[data-state=success] [data-lead-fields] { display: none; }
 @media (max-width: 700px), (max-height: 520px) {
   .service-enquiry { scroll-padding-top: 44px; }
   .service-enquiry [data-dialog-toolbar] { position: sticky; top: 0; z-index: 1; background: var(--paper); }
@@ -421,6 +420,7 @@ function initVenueEnquiry(dialog, { operating = false } = {}) {
   let clearStatus;
   let scrollPosition;
   const labels = () => copy[document.documentElement.lang === 'ru' ? 'ru' : 'en'];
+  const serviceName = () => card.querySelector('h3').textContent.trim();
 
   function render() {
     const text = labels();
@@ -432,7 +432,7 @@ function initVenueEnquiry(dialog, { operating = false } = {}) {
     if (card) {
       const title = card.querySelector('h3');
       const summary = card.querySelector('[data-turnkey-copy="0"]') || card.querySelector('[data-i="' + title.dataset.i + 'p"]');
-      service.textContent = title.textContent.trim();
+      service.textContent = serviceName();
       description.textContent = summary.textContent.trim();
     }
   }
@@ -469,6 +469,13 @@ function initVenueEnquiry(dialog, { operating = false } = {}) {
     clearStatus = window.GV_INIT_CONTACT_FORM(form, {
       requireEmail: true,
       prefill: false,
+      confirmation: {
+        copy: {
+          ru: () => ['Спасибо за ваше обращение!', 'Я получила вашу заявку на ' + serviceName() + ' и скоро свяжусь с вами лично, чтобы обсудить детали.'],
+          en: () => ['Thank you for getting in touch!', 'I’ve received your enquiry about ' + serviceName() + ' and will be in touch personally to discuss the details.'],
+        },
+        hide: [service, description],
+      },
       onStatus(next) {
         if (state === 'sending' && next === 'error') retry = true;
         if (next === 'success' || !next) retry = false;
