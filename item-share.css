@@ -1,0 +1,87 @@
+.item-share-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 16px;
+}
+
+#services .item-share-actions > .service-order,
+#ready-concepts .item-share-actions > .service-expand,
+.item-share-actions > .project-story-close {
+  width: auto;
+  margin: 0;
+}
+
+.item-share-actions:has(.project-story-close) {
+  grid-column: 1;
+  justify-self: end;
+  margin-top: 0;
+}
+
+@media (max-width: 700px) {
+  #services .item-share-actions { width: 100%; }
+  #services .item-share-actions > .service-order { flex: 1; }
+}
+
+.item-share-button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-height: 36px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.item-share-button:hover {
+  color: var(--ink);
+  border-color: currentColor;
+}
+
+.item-share-button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.item-share-button svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+}
+
+.item-share-status {
+  position: fixed;
+  z-index: 110;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  color: var(--paper);
+  background: var(--ink);
+  font: 500 13px/1.4 'IBM Plex Sans', sans-serif;
+  pointer-events: none;
+}
+
+.item-share-status:not(:empty) { padding: 9px 13px; }
+
+.item-share-copy {
+  position: fixed;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.project-carousel .project-viewport { overflow: clip; }
+
+.service-expanded-wide,
+.concept-expanded-wide,
+.project-viewport { scroll-margin-top: 16px; }
