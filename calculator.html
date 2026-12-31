@@ -103,7 +103,7 @@ tr.b td{font-weight:700}
 <noscript><p>The calculator estimates the budget, operating costs, break-even point and payback period. Enable JavaScript to calculate a scenario. Results are indicative and depend on guest traffic, seasonality, costs and taxes.</p></noscript>
 
 <div class="card">
-<p class="want"><span class="want-open" data-en="I want to open a" data-ru="Я хочу открыть">I want to open a</span> <select id="vn"><option value="restaurant">restaurant</option><option value="bar">bar</option><option value="cafe">café</option><option value="hotel">boutique hotel</option></select><span class="want-in" data-en="in" data-ru="в городе">in</span><select id="ct"><option>Da Nang</option><option>Hoi An</option><option>Hue</option><option>Quy Nhon</option><option>Nha Trang</option><option>Da Lat</option><option>Phan Thiet</option><option>Phu Quoc</option><option>Ho Chi Minh City</option><option>Hanoi</option><option>Hai Phong</option><option>Ha Long</option><option>Sapa</option><option>Another city</option></select></p>
+<p class="want"><span class="want-open" data-en="I want to open a" data-ru="Я хочу открыть">I want to open a</span> <select id="vn"><option value="restaurant">restaurant</option><option value="bar">bar</option><option value="cafe">café</option><option value="hotel">boutique hotel</option></select><span class="want-in" data-en="in" data-ru="в городе">in</span><select id="ct"><option>Da Nang</option><option>Hoi An</option><option>Hue</option><option>Quy Nhon</option><option>Nha Trang</option><option>Da Lat</option><option>Phan Thiet</option><option>Phu Quoc</option><option>Ho Chi Minh City</option><option>Hanoi</option><option>Hai Phong</option><option>Ha Long</option><option>Sapa</option><option value="Bangkok" data-ru="Бангкок">Bangkok</option><option value="Phuket" data-ru="Пхукет">Phuket</option><option value="Pattaya" data-ru="Паттайя">Pattaya</option><option>Another city</option></select></p>
 <div id="city" class="city"></div><label class="currency-choice" id="currencyLabel">Display currency <select id="currency"><option value="USD">USD</option><option value="VND">VND</option><option value="RUB">RUB</option></select></label><div class="fx-meta"><span id="fxStatus" aria-live="polite"></span><a href="https://frankfurter.dev/" target="_blank" rel="noopener" id="fxSource">Rate source</a><button id="fxRefresh" type="button" title="Refresh rates" aria-label="Refresh rates">↻</button></div>
 <div class="seg"><button type="button" id="m1">I have numbers</button><button type="button" id="m2" class="on">I only have a budget</button></div>
 <div id="plan" style="display:none">
@@ -132,6 +132,7 @@ tr.b td{font-weight:700}
 <label>Profit tax, %<input id="tx" type="number" step="0.5" value="13.5"></label>
 </div>
 <label class="sw s" style="margin-top:12px"><input type="checkbox" id="iv" checked> <span data-calculator-label data-en="VAT is included in my menu prices" data-ru="В цены меню включён НДС">VAT is included in my menu prices</span></label>
+ <p id="thai-tax-note" class="mut" style="margin:12px 0 0" hidden></p>
 </div>
 </div>
 <div id="bud"><label>How much are you ready to invest, $<input id="bg" type="number" value="150000"></label></div>
@@ -182,19 +183,28 @@ var CITIES={
 "Hanoi":{l:0,t:"The capital and a cultural centre: high competition, a demanding launch, and little seasonality. Best suited to strong concepts."},
 "Hai Phong":{l:0,t:"A developing city with many educated residents and an under-served market. Most promising for founders who already have experience in Asia."},
 "Ha Long":{l:0,t:"A city shaped by tour groups and short visits. A hospitality concept needs to be designed around visitor flow and the local market."},
-"Sapa":{l:0,t:"A northern mountain town with extraordinary views, but far from major centres. Tourist demand is steady. A good fit for small venues, authentic bars, hotels, and restaurants."}
+"Sapa":{l:0,t:"A northern mountain town with extraordinary views, but far from major centres. Tourist demand is steady. A good fit for small venues, authentic bars, hotels, and restaurants."},
+"Bangkok":{country:"TH",t:"A major metropolis with intense competition and an international audience. Distinct positioning matters.",ru:"Крупный мегаполис с высокой конкуренцией и международной аудиторией. Здесь особенно важно продумать, чем заведение будет отличаться от конкурентов."},
+"Phuket":{country:"TH",l:1,t:"A resort market with pronounced seasonality, international tourism and a strong premium segment.",ru:"Курортный рынок с выраженной сезонностью, международным туризмом и развитым премиальным сегментом."},
+"Pattaya":{country:"TH",t:"A tourist market with a high concentration of hospitality venues and strong competition.",ru:"Туристический рынок с высокой концентрацией заведений HoReCa и сильной конкуренцией."}
 };
+const isThaiCity = (city = $("ct").value) => CITIES[city]?.country === "TH";
+const thaiTaxNote = () => document.documentElement.lang === "ru"
+  ? "НДС для Таиланда в расчёт не входит. Налог на прибыль учитывается, если указать ставку вручную."
+  : "VAT is excluded from the Thailand scenario. Enter a profit tax rate to include it in the calculation.";
 function renderCity(){var v=$("ct").value;
 if(v==="Another city"){var cityDraft=$("ctn")?.value||"";$("city").innerHTML='<input id="ctn" type="text" placeholder="Type the city name"><p>We haven’t looked at this city for foreign investment yet. Thanks for the tip.</p>';$("ctn").value=cityDraft;$("ctn").addEventListener("input",calc);return}
-var c=CITIES[v];$("city").innerHTML='<p>'+c.t+'</p>'+(c.l?'<p class="lc">'+LOCAL+'</p>':'')}
+var c=CITIES[v];const text=document.documentElement.lang==="ru"&&c.ru?c.ru:c.t;$("city").innerHTML='<p>'+text+'</p>'+(c.l?'<p class="lc">'+LOCAL+'</p>':'')}
 const editedInputs=new Set();
 let consultationPrice, consultationForecast;
 let previousCity=$("ct").value, previousVenue=$("vn").value;
+let thaiProfitTax = {value:"", edited:false};
+let otherProfitTax;
 var mode="num";
 function setMode(m){mode=m;$("resultLegend").style.display=m==="num"?"block":"none";$("m1").className=m==="num"?"on":"";$("m2").className=m==="bud"?"on":"";calc()}
 function prepPrice(inv){return inv>200000?Math.max(350,Math.round((inv*0.0015)/25)*25):350}
 function escapeResultText(value){return value.replace(/[&<>]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[char]);}
-function cityName(){var c=$("ct").value;if(c==="Another city"){var x=$("ctn");return (x&&x.value.trim())||"another city"}return c}
+function cityName(){var c=$("ct").value;if(c==="Another city"){var x=$("ctn");return (x&&x.value.trim())||"another city"}return isThaiCity(c)?$("ct").selectedOptions[0].textContent:c}
 
 function setCta(inv){
   const ru=(window.GV_LANG || document.documentElement.lang)==="ru";
@@ -209,7 +219,10 @@ window.GV_GET_CONSULTATION=function(kind){
   if(mode==="num"&&$("vn").value==="hotel")fields.push("hotelGuests","hotelBill");
   if(mode==="num"){
     fields.push("pm");
-    if($("pm").checked)fields.push("mk","cs","pn","cn","tp","tx","iv");
+    if($("pm").checked){
+      fields.push("mk","cs","pn","cn","tp","tx");
+      if(!isThaiCity())fields.push("iv");
+    }
   }
   const option=id=>$(id).selectedOptions[0].textContent;
   return {
@@ -249,7 +262,9 @@ var bm=mode==="bud";$("plan").style.display=bm?"none":"block";$("bud").style.dis
 if(bm){$("proout").style.display="none";renderBud();return}
 var pro=$("pm").checked;$("pro").style.display=pro?"block":"none";$("proout").style.display="block";
 var hotel=$("vn").value==="hotel",cv=n("cv"),ck=n("ck"),dy=n("dy"),hotelGuests=hotel?(+$("hotelGuests").value||0):0,hotelBill=hotel?n("hotelBill"):0,cg=n("cg")/100,pr=n("pr"),rt=n("rt"),ot=n("ot"),cx=n("cx");
-var vat=pro?(new Date()>=new Date("2027-01-01")?.10:.08):0,cit=pro?Math.min(n("tx")/100,.99):0,k=(pro&&$("iv").checked)?1/(1+vat):1;
+const thai = isThaiCity();
+const hasProfitTax = pro && (!thai || $("tx").value.trim() !== "");
+var vat=pro&&!thai?(new Date()>=new Date("2027-01-01")?.10:.08):0,cit=hasProfitTax?Math.min(n("tx")/100,.99):0,k=(pro&&!thai&&$("iv").checked)?1/(1+vat):1;
 var roomRev=hotel?cv*ck*dy:0,restaurantRev=hotel?hotelGuests*hotelBill*dy:0,rev=hotel?roomRev+restaurantRev:cv*ck*dy,net=rev*k,restaurantNet=hotel?restaurantRev*k:net,food=restaurantNet*cg,damage=hotel?net*.10:0,gp=net-food,fx=pr+rt+ot+damage,eb=gp-fx,tax=Math.max(0,eb)*cit,ea=eb-tax;
 var beNet=hotel?(ck*dy*k*.9>0?Math.max(0,(pr+rt+ot-restaurantNet*(1-cg-.10))/(ck*dy*k*.9)):0):((1-cg)>0?fx/(1-cg):0),beg=hotel?(ck*dy>0?beNet/(ck*dy*k*.9):0):(ck*dy>0?beNet/k/(ck*dy):0);
 var beUnavailable=hotel?(ck*dy*k*.9<=0&&(pr+rt+ot-restaurantNet*(1-cg-.10))>0):(ck*dy<=0&&fx>0);var beLabel=beUnavailable?(ru?"Не достигается":"Not achievable"):Math.ceil(beg)+" (you plan "+cv+")";var tp=pro?n("tp"):24,mk=n("mk"),cs=n("cs"),pn=n("pn"),cn=n("cn")/100;
@@ -272,28 +287,28 @@ var pyr=net>0?pr/net*100:0,ryr=net>0?rt/net*100:0;
 var inv=pro?upfront:cx;
 setCta(inv);
 var fc=[["labor",pyr/35,"Labor takes "+Math.round(pyr)+"% of your sales (usually 25–35%)"],["rent",ryr/15,"Rent takes "+Math.round(ryr)+"% of your sales (usually up to 12–15%)"],["food",cg*100/35,"Food and drink cost "+Math.round(cg*100)+"% of your sales"],["guests",cv>0?beg/cv:9,hotel?"You need "+Math.ceil(beg)+" rooms sold per night to cover costs, and you plan "+cv:"You need "+Math.ceil(beg)+" guests a day just to cover costs, and you plan "+cv]],best=null;
-fc.forEach(function(x){if(x[1]>1&&(!best||x[1]>best[1]))best=x});
+fc.forEach(function(x){if((!thai||x[0]==="guests")&&x[1]>1&&(!best||x[1]>best[1]))best=x});
 var focus=best?best[2]:"Profit is thin compared with the money you put in. Look at the build budget and at the average bill";
 var focusHtml=v!=="Looks promising"?'<p><b>Look at first:</b> '+focus+'.</p>':"";
 var h='<p class="result-context">You’re considering a <b>'+$("vn").options[$("vn").selectedIndex].text+'</b> in <b>'+escapeResultText(cityName())+'</b>.</p><p class="verdict" style="color:'+c+'">'+v+'</p><p>'+t+'</p>'+focusHtml+'<div class="calc-table-wrap"><table><tr><th>Per month</th><th>'+window.GV_CURRENCY_SYMBOL(window.GV_CURRENCY)+'</th><th><span class="calc-share-label">% of sales</span><span class="calc-share-short" aria-hidden="true">%</span></th></tr>'+
-(pro?pl("Sales (what guests pay)",f(rev),"")+pl("VAT",f(-(rev-net)),"")+pl("Net sales",f(net),"100%",{b:1}):pl("Sales",f(rev),"100%",{b:1}))+
+(pro&&!thai?pl("Sales (what guests pay)",f(rev),"")+pl("VAT",f(-(rev-net)),"")+pl("Net sales",f(net),"100%",{b:1}):pl("Sales",f(rev),"100%",{b:1}))+
 pl("Food and drink",f(-food),pc(food,net))+
-pl("Labor",f(-pr),pc(pr,net),{c:flag(pyr,35)})+
-pl("Rent",f(-rt),pc(rt,net),{c:flag(ryr,15)})+
+pl("Labor",f(-pr),pc(pr,net),{c:thai?"":flag(pyr,35)})+
+pl("Rent",f(-rt),pc(rt,net),{c:thai?"":flag(ryr,15)})+
 pl("Other costs",f(-ot),pc(ot,net))+
 (hotel?pl("Property damage reserve (10% of sales)",f(-damage),pc(damage,net)):"")+
 pl(pro?"Profit before tax":"Profit (before tax)",f(eb),pc(eb,net),{b:1})+
-(pro?pl("Profit tax",f(-tax),pc(tax,net))+pl("Profit after tax",f(ea),pc(ea,net),{b:1}):"")+'</table></div>'+
+(hasProfitTax?pl("Profit tax",f(-tax),pc(tax,net))+pl("Profit after tax",f(ea),pc(ea,net),{b:1}):"")+'</table></div>'+
 r(hotel?"Rooms sold per night to cover costs":"Guests per day needed to cover costs",beLabel,beUnavailable?"warn":beg>cv?"warn":"")+
 r("Time to earn your money back",isFinite(pb)?(pb>60?"more than 5 years":monthCount(pb)):"–",pb>tp?"warn":"ok");
 const resultWarning=ru?"Это ориентировочный расчёт, а не гарантия окупаемости. Фактический результат зависит от загрузки, сезонности, расходов и налогов.":"This is an indicative calculation, not a guarantee of payback. Actual results depend on guest traffic, seasonality, costs and taxes.";
  h+='<p class="mut" id="result-warning" style="margin-top:8px">'+resultWarning+'</p>';
  $("out").innerHTML=h;
 consultationForecast={
-  hotel, pro, beforeTax:f(eb), afterTax:f(ea),
+  hotel, pro:hasProfitTax, beforeTax:f(eb), afterTax:f(ea),
   breakEven:beUnavailable?null:Math.ceil(beg),
   payback:isFinite(pb)?(pb>60?(ru?"более 5 лет":"more than 5 years"):monthCount(pb)):null,
-  reserve:f(operatingReserve), opening:f(totalOpening), warning:resultWarning,
+  reserve:f(operatingReserve), opening:f(totalOpening), warning:resultWarning+(thai&&pro?" "+thaiTaxNote():""),
 };
 if(!pro){
    var simpleBudget='<p class="sub">'+(ru?"Бюджет открытия":"Your opening budget")+' · '+$("vn").options[$("vn").selectedIndex].text+' · '+escapeResultText(cityName())+'</p>'+r(ru?"Стройка и оборудование":"Build and equipment",f(upfront))+r(ru?"Операционный резерв на первые 3 месяца":"Operating reserve for the first 3 months",f(operatingReserve))+r(ru?"Общий необходимый капитал":"Total cash required to open",f(totalOpening));
@@ -319,15 +334,34 @@ document.querySelectorAll("main input").forEach(function(e){
 });
 $("currency").addEventListener("change",()=>editedInputs.add("currency"));
 $("ct").addEventListener("change",()=>{
-  if($("ct").value!==previousCity)editedInputs.add("ct");
-  previousCity=$("ct").value;
+  const city = $("ct").value;
+  if(city!==previousCity)editedInputs.add("ct");
+  const thai = isThaiCity(city);
+  if(thai!==isThaiCity(previousCity)){
+    const currentTax = {value:$("tx").value, edited:editedInputs.has("tx")};
+    if(thai)otherProfitTax=currentTax;
+    else thaiProfitTax=currentTax;
+    const nextTax = thai?thaiProfitTax:otherProfitTax;
+    $("tx").value=nextTax.value;
+    if(nextTax.edited)editedInputs.add("tx");
+    else editedInputs.delete("tx");
+  }
+  previousCity=city;
+  $("iv").disabled=thai;
+  $("iv").closest("label").style.display=thai?"none":"";
+  $("thai-tax-note").hidden=!thai;
+  $("thai-tax-note").textContent=thai?thaiTaxNote():"";
 });
 var TAX={restaurant:14.5,bar:17.5,cafe:14.5,hotel:14.5};
 function renderVenueLabels(){const ru=(window.GV_LANG || document.documentElement.lang) === "ru";var hotel=$("vn").value==="hotel";$("volumeLabel").childNodes[0].nodeValue=hotel?(ru?"Продано номеров за ночь":"Rooms sold per night"):(ru?"Гостей в день":"Guests per day");$("averageLabel").childNodes[0].nodeValue=hotel?(ru?"Средняя цена номера за ночь, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]:"Average room rate, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]):(ru?"Средний чек на гостя, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]:"Average bill per guest, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]);$("daysLabel").childNodes[0].nodeValue=hotel?(ru?"Рабочих ночей в месяц":"Nights open per month"):(ru?"Рабочих дней в месяц":"Days open per month");$("hotelGuestsWrap").style.display=hotel?"block":"none";$("hotelBillWrap").style.display=hotel?"block":"none";$("hotelGuestsWrap").childNodes[0].nodeValue=ru?"Гостей ресторана в день":"Restaurant guests per day";$("hotelBillWrap").childNodes[0].nodeValue=ru?"Средний чек в ресторане, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]:"Average restaurant bill, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]}$("vn").addEventListener("change",function(){
   if(this.value!==previousVenue){
     editedInputs.add("vn");
-    editedInputs.delete("tx");
-    $("tx").value=TAX[this.value];
+    if(isThaiCity()){
+      otherProfitTax={value:String(TAX[this.value]),edited:false};
+    }else{
+      editedInputs.delete("tx");
+      $("tx").value=TAX[this.value];
+    }
   }
   previousVenue=this.value;
   renderVenueLabels();calc();
