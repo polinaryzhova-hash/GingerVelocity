@@ -118,7 +118,12 @@ html[lang="ru"] body{font-family:'IBM Plex Sans',Arial,sans-serif}
 html[lang="ru"] .hero p,html[lang="ru"] .darkband p,html[lang="ru"] .project-slide .project-market,html[lang="ru"] #ready-concepts .concept-card-copy small{font-family:'IBM Plex Sans',Arial,sans-serif}
 html[lang="ru"] .brand small{font-family:'IBM Plex Sans',sans-serif}
 .proof h3{font:700 19px/1.3 var(--serif)}
-.hero h1{letter-spacing:0}
+.hero h1{letter-spacing:0;margin-bottom:10px}
+.hero h1 a:any-link{display:inline-block;vertical-align:top;font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;cursor:pointer}
+.hero .venue-link:any-link{display:block;width:fit-content;color:#f2d4c3;font-size:14px;line-height:24px;text-decoration:none;cursor:pointer}
+.hero h1 a:focus-visible,.hero .venue-link:focus-visible{outline:2px solid white;outline-offset:3px}
+.hero .venue-link + p{margin-top:6px}
+.hero-content > .btn{margin-top:0}
 .service-grid>.service-expanded-wide{position:static;grid-column:1/-1;display:none;max-height:none;overflow:visible;box-shadow:none;padding:32px clamp(24px,4vw,56px);border:0}.service-grid>.service-expanded-wide.is-open{display:block}.service-expanded-wide p,.service-expanded-wide ul{max-width:none}.home-explore-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}.home-explore-links a{color:inherit}</style>
 <style>
 body[data-page] .nav{font-size:15px}
@@ -155,7 +160,7 @@ body[data-page] .nav{font-size:15px}
 }
 </style>
 </head>
-<body data-page="home"><header class="top"><a class="brand home-brand" href="index.html#top" aria-label="Ginger Velocity home"><span class="home-brand-lockup"><img class="brand-logo" src="images/Logo/logo-light-transparent.svg" alt="" aria-hidden="true"><span class="home-brand-tagline" translate="no">HoReCa Consulting</span></span></a><nav class="nav" id="mainNav"><a href="about.html" data-i="navAbout">About</a><a href="services.html" data-i="navServices">Services</a><a href="concepts.html" data-i="navConcepts">Concepts</a><a href="index.html#calculator" data-i="navCalc">Calculator</a><a href="about.html#projects" data-i="navProjects">Projects</a></nav><div class="tools"><button id="mobileMenu" class="menu" type="button" aria-label="Menu / Меню" aria-controls="mainNav" aria-expanded="false">☰</button><button id="lang">EN / RU</button></div></header><main id="top"><section class="hero"><div class="hero-content"><div class="eyebrow" data-i="heroEyebrow">HoReCa Consulting · Vietnam &amp; Southeast Asia</div><h1 data-i="heroTitle">Find the idea.<br>Validate it.<br>Build it.</h1><p data-i="heroCopy">We build hospitality businesses guests return to and owners profit from. From concept and product to launch and daily operations.<br>Where design meets common sense.</p><a class="btn" href="#calculator"><span data-i="heroCta">Check your idea</span><span class="arrow">↘</span></a></div><div class="side-note" data-i="locationNote">Da Nang – Ho Chi Minh City · Based in Vietnam</div></section>
+<body data-page="home"><header class="top"><a class="brand home-brand" href="index.html#top" aria-label="Ginger Velocity home"><span class="home-brand-lockup"><img class="brand-logo" src="images/Logo/logo-light-transparent.svg" alt="" aria-hidden="true"><span class="home-brand-tagline" translate="no">HoReCa Consulting</span></span></a><nav class="nav" id="mainNav"><a href="about.html" data-i="navAbout">About</a><a href="services.html" data-i="navServices">Services</a><a href="concepts.html" data-i="navConcepts">Concepts</a><a href="index.html#calculator" data-i="navCalc">Calculator</a><a href="about.html#projects" data-i="navProjects">Projects</a></nav><div class="tools"><button id="mobileMenu" class="menu" type="button" aria-label="Menu / Меню" aria-controls="mainNav" aria-expanded="false">☰</button><button id="lang">EN / RU</button></div></header><main id="top"><section class="hero"><div class="hero-content"><div class="eyebrow" data-i="heroEyebrow">HoReCa Consulting · Vietnam &amp; Southeast Asia</div><h1><a href="concepts.html#ready-concepts" data-i="heroFind">Find the idea.</a><br><a href="#calculator" data-i="heroValidate">Validate it.</a><br><a href="services.html#new-venue" data-i="heroBuild">Build it.</a></h1><a class="venue-link" href="services.html#existing-venue" data-i="heroExisting">Already running a venue? →</a><p data-i="heroCopy">We build hospitality businesses guests return to and owners profit from. From concept and product to launch and daily operations.<br>Where design meets common sense.</p><a class="btn" href="#calculator"><span data-i="heroCta">Check your idea</span><span class="arrow">↘</span></a></div><div class="side-note" data-i="locationNote">Da Nang – Ho Chi Minh City · Based in Vietnam</div></section>
 <ul class="home-achievements" aria-label="Ginger Velocity">
   <li><strong>15+</strong><span data-i="achievementExperience">Years in HoReCa</span></li>
   <li><strong>20+</strong><span data-i="achievementLaunches">Venues launched</span></li>
@@ -177,7 +182,10 @@ body[data-page] .nav{font-size:15px}
     "navCalc": "Калькулятор",
     "navProjects": "Проекты",
     "heroEyebrow": "HoReCa-консалтинг · Вьетнам и Юго-Восточная Азия",
-    "heroTitle": "Найдём идею.<br>Проверим.<br>Построим.",
+    "heroFind": "Найдём идею.",
+    "heroValidate": "Проверим.",
+    "heroBuild": "Построим.",
+    "heroExisting": "Уже есть заведение? →",
     "heroCopy": "Мы создаём гостеприимные бизнесы, куда возвращаются гости и защищён капитал владельца. От концепции и продукта до запуска и ежедневной работы.<br>В союзе дизайна и здравого смысла.",
     "heroCta": "Проверить идею",
     "locationNote": "Дананг – Хошимин · Работаю из Вьетнама",

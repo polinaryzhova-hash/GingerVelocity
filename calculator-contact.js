@@ -71,7 +71,7 @@
     if (input.id === 'cv') return snapshot.forecast?.hotel ? (language === 'ru' ? 'Продано номеров за ночь' : 'Rooms sold per night') : labels.cv;
     if (input.id === 'ck') return snapshot.forecast?.hotel ? (language === 'ru' ? 'Средняя цена номера за ночь' : 'Average room rate') : labels.ck;
     if (input.id === 'dy') return snapshot.forecast?.hotel ? (language === 'ru' ? 'Рабочих ночей в месяц' : 'Nights open per month') : labels.dy;
-    return labels[input.id] || input.label.replace(/,\s*[$₫₽]$/, '');
+    return labels[input.id] || input.label.replace(/,\s*[$₫₽฿]$/, '');
   }
 
   const calculator = document.querySelector("#fullCalculator");

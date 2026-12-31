@@ -566,6 +566,19 @@ img{max-width:100%}
 #project-skyl-lounge { --cover:url("images/skyl-photo-04.jpg"); --focus:85% center }
 #project-dostyq-la-barca-family { --cover:url("images/dostyq-photo-04.jpg"); --focus:center 56% }
 #project-old-fashioned-jazz-bar { --cover:url("images/old-fashioned-cocktail.png"); --focus:left center }
+#project-old-fashioned-jazz-bar .project-copy::before {
+  left:48%;
+  background:linear-gradient(90deg,#f3efe7,rgba(246,242,234,.32) 64%),var(--cover) 10% center / cover;
+  mask-image:linear-gradient(90deg,transparent,#000 35%);
+}
+#project-old-fashioned-jazz-bar h3 { text-wrap:balance }
+@media(max-width:1050px) {
+  #project-old-fashioned-jazz-bar .project-copy::before { left:41%; background-position:center,22% center }
+}
+@media(max-width:850px) {
+  #project-old-fashioned-jazz-bar .project-copy::before { left:43%; background-position:center,12% center }
+  #project-old-fashioned-jazz-bar .project-short { max-width:70% }
+}
 #project-triangle-rooftop { --cover:url("images/triangle-photo-04.png"); --focus:left 14%; --desktop-size:125% auto; --mobile-focus:20% 20% }
 #project-flamel { --cover:url("images/flamel-photo-04.png"); --focus:72% center }
 .project-slide .project-copy { position:relative; isolation:isolate }

@@ -103,8 +103,8 @@ tr.b td{font-weight:700}
 <noscript><p>The calculator estimates the budget, operating costs, break-even point and payback period. Enable JavaScript to calculate a scenario. Results are indicative and depend on guest traffic, seasonality, costs and taxes.</p></noscript>
 
 <div class="card">
-<p class="want"><span class="want-open" data-en="I want to open a" data-ru="Я хочу открыть">I want to open a</span> <select id="vn"><option value="restaurant">restaurant</option><option value="bar">bar</option><option value="cafe">café</option><option value="hotel">boutique hotel</option></select><span class="want-in" data-en="in" data-ru="в городе">in</span><select id="ct"><option>Da Nang</option><option>Hoi An</option><option>Hue</option><option>Quy Nhon</option><option>Nha Trang</option><option>Da Lat</option><option>Phan Thiet</option><option>Phu Quoc</option><option>Ho Chi Minh City</option><option>Hanoi</option><option>Hai Phong</option><option>Ha Long</option><option>Sapa</option><option value="Bangkok" data-ru="Бангкок">Bangkok</option><option value="Phuket" data-ru="Пхукет">Phuket</option><option value="Pattaya" data-ru="Паттайя">Pattaya</option><option>Another city</option></select></p>
-<div id="city" class="city"></div><label class="currency-choice" id="currencyLabel">Display currency <select id="currency"><option value="USD">USD</option><option value="VND">VND</option><option value="RUB">RUB</option></select></label><div class="fx-meta"><span id="fxStatus" aria-live="polite"></span><a href="https://frankfurter.dev/" target="_blank" rel="noopener" id="fxSource">Rate source</a><button id="fxRefresh" type="button" title="Refresh rates" aria-label="Refresh rates">↻</button></div>
+<p class="want"><span class="want-open" data-en="I want to open a" data-ru="Я хочу открыть">I want to open a</span> <select id="vn"><option value="restaurant">restaurant</option><option value="bar">bar</option><option value="cafe">café</option><option value="hotel">boutique hotel</option></select><span class="want-in" data-en="in" data-ru="в городе">in</span><select id="ct"><optgroup label="Vietnam" data-en="Vietnam" data-ru="Вьетнам"><option>Da Nang</option><option>Hoi An</option><option>Hue</option><option>Quy Nhon</option><option>Nha Trang</option><option>Da Lat</option><option>Phan Thiet</option><option>Phu Quoc</option><option>Ho Chi Minh City</option><option>Hanoi</option><option>Hai Phong</option><option>Ha Long</option><option>Sapa</option></optgroup><optgroup label="Thailand" data-en="Thailand" data-ru="Таиланд"><option value="Bangkok" data-ru="Бангкок">Bangkok</option><option value="Phuket" data-ru="Пхукет">Phuket</option><option value="Pattaya" data-ru="Паттайя">Pattaya</option></optgroup><option>Another city</option></select></p>
+<div id="city" class="city"></div><label class="currency-choice" id="currencyLabel">Display currency <select id="currency"><option value="USD">USD</option><option value="VND">VND</option><option value="RUB">RUB</option><option value="THB">THB</option></select></label><div class="fx-meta"><span id="fxStatus" aria-live="polite"></span><a href="https://frankfurter.dev/" target="_blank" rel="noopener" id="fxSource">Rate source</a><button id="fxRefresh" type="button" title="Refresh rates" aria-label="Refresh rates">↻</button></div>
 <div class="seg"><button type="button" id="m1">I have numbers</button><button type="button" id="m2" class="on">I only have a budget</button></div>
 <div id="plan" style="display:none">
 <p class="sub">My plan, per month</p>
@@ -152,13 +152,13 @@ tr.b td{font-weight:700}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-window.GV_CURRENCY=window.GV_CURRENCY||"USD";window.GV_RATES={USD:1,VND:25400,RUB:80};window.GV_RATE_DATE=null;window.GV_MONEY_IDS={ck:1,hotelBill:1,pr:1,rt:1,ot:1,cx:1,mk:1,cs:1,bg:1};
+window.GV_CURRENCY=window.GV_CURRENCY||"USD";window.GV_RATES={USD:1,VND:25400,RUB:80,THB:34};window.GV_RATE_DATE=null;window.GV_MONEY_IDS={ck:1,hotelBill:1,pr:1,rt:1,ot:1,cx:1,mk:1,cs:1,bg:1};
 function parseMoneyInput(e,lang=document.documentElement.lang){var s=String(e&&e.value!==undefined?e.value:e||"").trim().replace(/[\s\u00a0\u202f]/g,"");if(!s)return 0;if(lang==="ru"&&s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"");var v=parseFloat(s);return isFinite(v)?v:0}
 function formatMoneyInput(e,sourceLang){if(!e||!String(e.value||"").trim())return;var loc=document.documentElement.lang==="ru"?"ru-RU":"en-US";e.value=parseMoneyInput(e,sourceLang).toLocaleString(loc,{maximumFractionDigits:2})}
 window.GV_FORMAT_MONEY_INPUTS=function(sourceLang){Object.keys(window.GV_MONEY_IDS).forEach(function(id){formatMoneyInput($(id),sourceLang)})};Object.keys(window.GV_MONEY_IDS).forEach(function(id){var e=$(id);e.type="text";e.inputMode="decimal";e.dataset.gvUsd=String(parseMoneyInput(e)/(window.GV_RATES[window.GV_CURRENCY]||1));e.addEventListener("focus",function(){if(e.value.trim())e.value=String(parseMoneyInput(e))});e.addEventListener("blur",function(){formatMoneyInput(e)});e.addEventListener("input",function(){if(!window.GV_CURRENCY_CONVERTING)e.dataset.gvUsd=String(parseMoneyInput(e)/(window.GV_RATES[window.GV_CURRENCY]||1))});formatMoneyInput(e)});
 function n(i){var e=$(i);return window.GV_MONEY_IDS[i]?Number(e.dataset.gvUsd):(parseFloat(e.value)||0)}
 function roundUpCurrency(value,cur){var sign=value<0?-1:1,amount=Math.abs(value),step=1;if(cur==="VND")step=1000000;else if(cur==="RUB")step=1000;return sign*Math.ceil(amount/step)*step}
-function currencySymbol(cur){return ({USD:"$",VND:"₫",RUB:"₽"})[cur]||"$"}
+function currencySymbol(cur){return ({USD:"$",VND:"₫",RUB:"₽",THB:"฿"})[cur]||"$"}
 window.GV_ROUND_UP_CURRENCY=roundUpCurrency;window.GV_CURRENCY_SYMBOL=currencySymbol;
 function formatCurrency(amount,cur,negative){var loc=document.documentElement.lang==="ru"?"ru-RU":"en-US",value=roundUpCurrency(amount,cur).toLocaleString(loc);return (negative?"−":"")+(cur==="USD"?"$"+value:value+"\u00a0"+currencySymbol(cur))}
 function f(x){var cur=window.GV_CURRENCY,rate=window.GV_RATES[cur];return formatCurrency(Math.abs(x)*rate,cur,x<0)}
@@ -200,6 +200,7 @@ let consultationPrice, consultationForecast;
 let previousCity=$("ct").value, previousVenue=$("vn").value;
 let thaiProfitTax = {value:"", edited:false};
 let otherProfitTax;
+let otherCurrency;
 var mode="num";
 function setMode(m){mode=m;$("resultLegend").style.display=m==="num"?"block":"none";$("m1").className=m==="num"?"on":"";$("m2").className=m==="bud"?"on":"";calc()}
 function prepPrice(inv){return inv>200000?Math.max(350,Math.round((inv*0.0015)/25)*25):350}
@@ -332,12 +333,16 @@ document.querySelectorAll("main input").forEach(function(e){
   });
   e.addEventListener("change",calc);
 });
-$("currency").addEventListener("change",()=>editedInputs.add("currency"));
+$("currency").addEventListener("change",event=>{
+  if(event.detail?.useDefault)editedInputs.delete("currency");
+  else editedInputs.add("currency");
+});
 $("ct").addEventListener("change",()=>{
   const city = $("ct").value;
   if(city!==previousCity)editedInputs.add("ct");
   const thai = isThaiCity(city);
-  if(thai!==isThaiCity(previousCity)){
+  const changedCountry = thai!==isThaiCity(previousCity);
+  if(changedCountry){
     const currentTax = {value:$("tx").value, edited:editedInputs.has("tx")};
     if(thai)otherProfitTax=currentTax;
     else thaiProfitTax=currentTax;
@@ -351,9 +356,16 @@ $("ct").addEventListener("change",()=>{
   $("iv").closest("label").style.display=thai?"none":"";
   $("thai-tax-note").hidden=!thai;
   $("thai-tax-note").textContent=thai?thaiTaxNote():"";
+  if(changedCountry){
+    const currency=$("currency");
+    if(thai)otherCurrency={value:currency.value,useDefault:!editedInputs.has("currency")};
+    const next=thai?{value:"THB",useDefault:true}:otherCurrency;
+    currency.value=next.value;
+    currency.dispatchEvent(new CustomEvent("change",{detail:{useDefault:next.useDefault}}));
+  }
 });
 var TAX={restaurant:14.5,bar:17.5,cafe:14.5,hotel:14.5};
-function renderVenueLabels(){const ru=(window.GV_LANG || document.documentElement.lang) === "ru";var hotel=$("vn").value==="hotel";$("volumeLabel").childNodes[0].nodeValue=hotel?(ru?"Продано номеров за ночь":"Rooms sold per night"):(ru?"Гостей в день":"Guests per day");$("averageLabel").childNodes[0].nodeValue=hotel?(ru?"Средняя цена номера за ночь, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]:"Average room rate, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]):(ru?"Средний чек на гостя, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]:"Average bill per guest, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]);$("daysLabel").childNodes[0].nodeValue=hotel?(ru?"Рабочих ночей в месяц":"Nights open per month"):(ru?"Рабочих дней в месяц":"Days open per month");$("hotelGuestsWrap").style.display=hotel?"block":"none";$("hotelBillWrap").style.display=hotel?"block":"none";$("hotelGuestsWrap").childNodes[0].nodeValue=ru?"Гостей ресторана в день":"Restaurant guests per day";$("hotelBillWrap").childNodes[0].nodeValue=ru?"Средний чек в ресторане, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]:"Average restaurant bill, "+({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY]}$("vn").addEventListener("change",function(){
+function renderVenueLabels(){const ru=(window.GV_LANG || document.documentElement.lang) === "ru";var hotel=$("vn").value==="hotel";$("volumeLabel").childNodes[0].nodeValue=hotel?(ru?"Продано номеров за ночь":"Rooms sold per night"):(ru?"Гостей в день":"Guests per day");$("averageLabel").childNodes[0].nodeValue=hotel?(ru?"Средняя цена номера за ночь, "+window.GV_CURRENCY_SYMBOL(window.GV_CURRENCY):"Average room rate, "+window.GV_CURRENCY_SYMBOL(window.GV_CURRENCY)):(ru?"Средний чек на гостя, "+window.GV_CURRENCY_SYMBOL(window.GV_CURRENCY):"Average bill per guest, "+window.GV_CURRENCY_SYMBOL(window.GV_CURRENCY));$("daysLabel").childNodes[0].nodeValue=hotel?(ru?"Рабочих ночей в месяц":"Nights open per month"):(ru?"Рабочих дней в месяц":"Days open per month");$("hotelGuestsWrap").style.display=hotel?"block":"none";$("hotelBillWrap").style.display=hotel?"block":"none";$("hotelGuestsWrap").childNodes[0].nodeValue=ru?"Гостей ресторана в день":"Restaurant guests per day";$("hotelBillWrap").childNodes[0].nodeValue=ru?"Средний чек в ресторане, "+window.GV_CURRENCY_SYMBOL(window.GV_CURRENCY):"Average restaurant bill, "+window.GV_CURRENCY_SYMBOL(window.GV_CURRENCY)}$("vn").addEventListener("change",function(){
   if(this.value!==previousVenue){
     editedInputs.add("vn");
     if(isThaiCity()){
@@ -390,10 +402,70 @@ function updateCalculatorMetadata(language) {
   document.querySelector('meta[property="og:locale"]').content = index ? "ru_RU" : "en_US";
   document.querySelector('meta[property="og:locale:alternate"]').content = index ? "en_US" : "ru_RU";
 }
-function setLang(l){var sourceLang=document.documentElement.lang,target=l==="ru"?"ru":"en";window.GV_LANG=target;document.querySelectorAll("#vn option").forEach(function(o){if(!o.dataset.en)o.dataset.en=o.textContent;if(!o.dataset.ru)o.dataset.ru=enRu[o.dataset.en]||o.dataset.en});document.querySelectorAll("#ct option").forEach(function(o){if(!o.dataset.en)o.dataset.en=o.textContent;o.value=o.dataset.en;if(!o.dataset.ru)o.dataset.ru=enRu[o.dataset.en]||o.dataset.en});document.documentElement.lang=target;window.GV_FORMAT_MONEY_INPUTS(sourceLang);updateCalculatorMetadata(target);translate(document.body,target);document.querySelectorAll("[data-calculator-label]").forEach(function(label){label.textContent=label.dataset[target]});var opener=document.querySelector(".want-open"),connector=document.querySelector(".want-in");if(opener)opener.textContent=target==="ru"?opener.dataset.ru:opener.dataset.en;if(connector)connector.textContent=target==="ru"?connector.dataset.ru:connector.dataset.en;var v=document.querySelectorAll("#vn option");v.forEach(function(o){o.textContent=target==="ru"?o.dataset.ru:o.dataset.en});var cities=document.querySelectorAll("#ct option");cities.forEach(function(o){o.textContent=target==="ru"?o.dataset.ru:o.dataset.en});document.getElementById("currencyLabel").firstChild.nodeValue=target==="ru"?"Валюта расчёта ":"Display currency ";document.getElementById("ct").dispatchEvent(new Event("change"));document.getElementById("vn").dispatchEvent(new Event("change"));updateInputLabels();var other=document.getElementById("ctn");if(other)other.placeholder=target==="ru"?"Введите название города":"Type the city name";renderFxStatus(window.GV_FX_MODE||"loading")}
+function setLang(l){var sourceLang=document.documentElement.lang,target=l==="ru"?"ru":"en";window.GV_LANG=target;document.querySelectorAll("#vn option").forEach(function(o){if(!o.dataset.en)o.dataset.en=o.textContent;if(!o.dataset.ru)o.dataset.ru=enRu[o.dataset.en]||o.dataset.en});document.querySelectorAll("#ct option").forEach(function(o){if(!o.dataset.en)o.dataset.en=o.textContent;o.value=o.dataset.en;if(!o.dataset.ru)o.dataset.ru=enRu[o.dataset.en]||o.dataset.en});document.documentElement.lang=target;window.GV_FORMAT_MONEY_INPUTS(sourceLang);updateCalculatorMetadata(target);translate(document.body,target);document.querySelectorAll("[data-calculator-label]").forEach(function(label){label.textContent=label.dataset[target]});var opener=document.querySelector(".want-open"),connector=document.querySelector(".want-in");if(opener)opener.textContent=target==="ru"?opener.dataset.ru:opener.dataset.en;if(connector)connector.textContent=target==="ru"?connector.dataset.ru:connector.dataset.en;var v=document.querySelectorAll("#vn option");v.forEach(function(o){o.textContent=target==="ru"?o.dataset.ru:o.dataset.en});var cities=document.querySelectorAll("#ct option");cities.forEach(function(o){o.textContent=target==="ru"?o.dataset.ru:o.dataset.en});document.querySelectorAll("#ct optgroup").forEach(group=>{group.label=group.dataset[target]});document.getElementById("currencyLabel").firstChild.nodeValue=target==="ru"?"Валюта расчёта ":"Display currency ";document.getElementById("ct").dispatchEvent(new Event("change"));document.getElementById("vn").dispatchEvent(new Event("change"));updateInputLabels();var other=document.getElementById("ctn");if(other)other.placeholder=target==="ru"?"Введите название города":"Type the city name";renderFxStatus(window.GV_FX_MODE||"loading")}
 var observer=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===Node.TEXT_NODE)translate(n.parentNode,document.documentElement.lang);else if(n.nodeType===Node.ELEMENT_NODE)translate(n,document.documentElement.lang)})})});observer.observe(document.body,{childList:true,subtree:true});
-var cur=document.getElementById("currency"),money=["ck","hotelBill","pr","rt","ot","cx","mk","cs","bg"];money.forEach(function(id){var l=document.getElementById(id).parentNode;if(!l.dataset.enprefix){l.dataset.enprefix=l.childNodes[0].nodeValue;l.dataset.ruprefix=enRu[l.dataset.enprefix]||l.dataset.enprefix}});function updateInputLabels(){const ru=(window.GV_LANG || document.documentElement.lang) === "ru";money.forEach(function(id){var l=document.getElementById(id).parentNode,pre=langPrefix(l);l.childNodes[0].nodeValue=pre.replace(/[$₫₽]/g,({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY])});var hotel=document.getElementById("vn").value==="hotel",sym=({USD:"$",VND:"₫",RUB:"₽"})[window.GV_CURRENCY];document.getElementById("averageLabel").childNodes[0].nodeValue=ru?(hotel?"Средняя цена номера за ночь, "+sym:"Средний чек на гостя, "+sym):(hotel?"Average room rate, "+sym:"Average bill per guest, "+sym)}function langPrefix(l){const ru=(window.GV_LANG || document.documentElement.lang) === "ru";return ru?l.dataset.ruprefix:l.dataset.enprefix}updateInputLabels();cur.addEventListener("change",function(){var next=cur.value,rr=window.GV_RATES;money.forEach(function(id){var e=document.getElementById(id);e.value=window.GV_ROUND_UP_CURRENCY(Number(e.dataset.gvUsd||0)*rr[next],next)});window.GV_CURRENCY=next;updateInputLabels();window.GV_FORMAT_MONEY_INPUTS();window.GV_CURRENCY_CONVERTING=true;money.forEach(function(id){document.getElementById(id).dispatchEvent(new Event("input"))});window.GV_CURRENCY_CONVERTING=false});
-var fxStatus=document.getElementById("fxStatus"),fxRefresh=document.getElementById("fxRefresh"),fxCacheKey="gv-live-rates-v1";function renderFxStatus(mode){window.GV_FX_MODE=mode;var ru=document.documentElement.lang==="ru",date=window.GV_RATE_DATE||"",cached=mode==="cached",failed=mode==="failed";fxStatus.textContent=mode==="loading"?(ru?"Загружаю курс…":"Loading exchange rates…"):date?((ru?"Курс на ":"Rates dated ")+date+(cached?(ru?" · сохранённый":" · cached"):failed?(ru?" · онлайн-обновление не удалось":" · live refresh failed"):"")):(ru?"Ориентировочный курс · онлайн недоступен":"Indicative rates · live data unavailable");fxRefresh.title=ru?"Обновить курс":"Refresh rates";fxRefresh.setAttribute("aria-label",fxRefresh.title);fxRefresh.style.opacity=failed||cached?"1":".55"}function applyRates(data,keepInputs){if(!data||!data.VND||!data.RUB)return;var curCode=window.GV_CURRENCY;if(keepInputs){money.forEach(function(id){var e=document.getElementById(id);e.value=window.GV_ROUND_UP_CURRENCY(Number(e.dataset.gvUsd||0)*data[curCode],curCode)})}Object.assign(window.GV_RATES,data);window.GV_RATE_DATE=data.date||window.GV_RATE_DATE;window.GV_RATE_FETCHED_AT=data.fetchedAt||Date.now();if(keepInputs){window.GV_CURRENCY_CONVERTING=true;money.forEach(function(id){document.getElementById(id).dispatchEvent(new Event("input"))});window.GV_CURRENCY_CONVERTING=false}updateInputLabels();window.GV_FORMAT_MONEY_INPUTS()}function fetchRates(){renderFxStatus("loading");fxRefresh.disabled=true;fetch("https://api.frankfurter.dev/v2/rates?base=USD&quotes=VND,RUB",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(function(rows){var data={USD:1};rows.forEach(function(x){data[x.quote]=x.rate;data.date=x.date});data.fetchedAt=Date.now();if(!data.VND||!data.RUB)throw Error("Missing rate");applyRates(data,true);localStorage.setItem(fxCacheKey,JSON.stringify(data));renderFxStatus("live")}).catch(function(){renderFxStatus("failed")}).finally(function(){fxRefresh.disabled=false})}try{var saved=JSON.parse(localStorage.getItem(fxCacheKey)||"null");if(saved&&saved.VND&&saved.RUB){applyRates(saved,false);renderFxStatus("cached")}else renderFxStatus("loading")}catch(_){renderFxStatus("loading")}fxRefresh.addEventListener("click",fetchRates);fetchRates();
+var cur=document.getElementById("currency"),money=["ck","hotelBill","pr","rt","ot","cx","mk","cs","bg"];money.forEach(function(id){var l=document.getElementById(id).parentNode;if(!l.dataset.enprefix){l.dataset.enprefix=l.childNodes[0].nodeValue;l.dataset.ruprefix=enRu[l.dataset.enprefix]||l.dataset.enprefix}});function updateInputLabels(){const ru=(window.GV_LANG || document.documentElement.lang) === "ru";money.forEach(function(id){var l=document.getElementById(id).parentNode,pre=langPrefix(l);l.childNodes[0].nodeValue=pre.replace(/[$₫₽฿]/g,window.GV_CURRENCY_SYMBOL(window.GV_CURRENCY))});var hotel=document.getElementById("vn").value==="hotel",sym=window.GV_CURRENCY_SYMBOL(window.GV_CURRENCY);document.getElementById("averageLabel").childNodes[0].nodeValue=ru?(hotel?"Средняя цена номера за ночь, "+sym:"Средний чек на гостя, "+sym):(hotel?"Average room rate, "+sym:"Average bill per guest, "+sym)}function langPrefix(l){const ru=(window.GV_LANG || document.documentElement.lang) === "ru";return ru?l.dataset.ruprefix:l.dataset.enprefix}updateInputLabels();cur.addEventListener("change",function(){var next=cur.value,rr=window.GV_RATES;if(next===window.GV_CURRENCY)return;money.forEach(function(id){var e=document.getElementById(id);e.value=window.GV_ROUND_UP_CURRENCY(Number(e.dataset.gvUsd||0)*rr[next],next)});window.GV_CURRENCY=next;updateInputLabels();renderFxStatus(window.GV_FX_MODE||"loading");window.GV_FORMAT_MONEY_INPUTS();window.GV_CURRENCY_CONVERTING=true;money.forEach(function(id){document.getElementById(id).dispatchEvent(new Event("input"))});window.GV_CURRENCY_CONVERTING=false});
+const fxStatus=document.getElementById("fxStatus"),fxRefresh=document.getElementById("fxRefresh"),fxCacheKey="gv-live-rates-v1";
+const validRate = rate => Number.isFinite(rate) && rate > 0;
+let hasReferenceThb = false;
+
+function renderFxStatus(mode) {
+  window.GV_FX_MODE=mode;
+  const ru=document.documentElement.lang==="ru";
+  const date=window.GV_CURRENCY==="THB"&&!hasReferenceThb ? "" : window.GV_RATE_DATE;
+  const cached=mode==="cached",failed=mode==="failed";
+  fxStatus.textContent=mode==="loading"?(ru?"Загружаю курс…":"Loading exchange rates…"):date?((ru?"Курс на ":"Rates dated ")+date+(cached?(ru?" · сохранённый":" · cached"):failed?(ru?" · онлайн-обновление не удалось":" · live refresh failed"):"")):(ru?"Ориентировочный курс · онлайн недоступен":"Indicative rates · live data unavailable");
+  fxRefresh.title=ru?"Обновить курс":"Refresh rates";
+  fxRefresh.setAttribute("aria-label",fxRefresh.title);
+  fxRefresh.style.opacity=failed||cached?"1":".55";
+}
+
+function applyRates(data,keepInputs) {
+  hasReferenceThb=validRate(data.THB);
+  Object.assign(window.GV_RATES,{VND:data.VND,RUB:data.RUB});
+  if(hasReferenceThb)window.GV_RATES.THB=data.THB;
+  window.GV_RATE_DATE=data.date||window.GV_RATE_DATE;
+  window.GV_RATE_FETCHED_AT=data.fetchedAt||Date.now();
+  if(keepInputs){
+    const currency=window.GV_CURRENCY;
+    window.GV_CURRENCY_CONVERTING=true;
+    money.forEach(id=>{
+      const input=document.getElementById(id);
+      input.value=window.GV_ROUND_UP_CURRENCY(Number(input.dataset.gvUsd||0)*window.GV_RATES[currency],currency);
+      input.dispatchEvent(new Event("input"));
+    });
+    window.GV_CURRENCY_CONVERTING=false;
+  }
+  updateInputLabels();
+  window.GV_FORMAT_MONEY_INPUTS();
+}
+
+function fetchRates() {
+  renderFxStatus("loading");
+  fxRefresh.disabled=true;
+  fetch("https://api.frankfurter.dev/v2/rates?base=USD&quotes=VND,RUB,THB",{cache:"no-store"})
+    .then(response=>{
+      if(!response.ok)throw Error("HTTP "+response.status);
+      return response.json();
+    })
+    .then(rows=>{
+      const data={USD:1,fetchedAt:Date.now()};
+      rows.forEach(row=>{data[row.quote]=row.rate;data.date=row.date;});
+      if(![data.VND,data.RUB,data.THB].every(validRate))throw Error("Missing rate");
+      applyRates(data,true);
+      localStorage.setItem(fxCacheKey,JSON.stringify(data));
+      renderFxStatus("live");
+    })
+    .catch(()=>renderFxStatus("failed"))
+    .finally(()=>{fxRefresh.disabled=false;});
+}
+
+try {
+  const cached=JSON.parse(localStorage.getItem(fxCacheKey)||"null");
+  if(validRate(cached?.VND)&&validRate(cached?.RUB))applyRates(cached,false);
+}catch {}
+fxRefresh.addEventListener("click",fetchRates);
+fetchRates();
 window.addEventListener("message",function(e){if(e.source===window.parent&&e.data&&e.data.type==="gv-language")setLang(e.data.lang)});document.getElementById("vn").addEventListener("change",updateInputLabels);window.GV_SET_LANGUAGE=setLang;
 if(window.parent===window){
   const toggle=document.getElementById("calculatorLang");
@@ -418,6 +490,14 @@ h1{font:400 clamp(35px,5vw,64px)/1.03 'Lora',Georgia,'Times New Roman',serif;let
 html[lang="ru"] h1{font-family:'Lora',Georgia,serif}
 .card{border-radius:2px;padding:clamp(18px,3vw,34px);margin:14px 0;background:var(--card)}
 select,input[type=number],input[type=text],#ctn{border-radius:0;background:#211f1b;color:var(--fg);border-color:var(--line)}
+#ct optgroup,#ct option{background-color:#211f1b;color:var(--fg)}
+#ct optgroup[data-en="Thailand"],#ct optgroup[data-en="Thailand"] option{background-color:#4a3226}
+@supports (appearance:base-select) and selector(::picker(select)){
+  #ct,#ct::picker(select){appearance:base-select}
+  #ct::picker(select){max-height:min(55vh,360px);overflow:auto;background:#211f1b;color:var(--fg);border:1px solid var(--line)}
+  #ct option{padding:6px 10px}
+  #ct option:is(:hover,:focus-visible),#ct optgroup option:is(:hover,:focus-visible){background-color:#674632}
+}
 input[type=number],input[type=text]{padding:12px 13px}
 .seg button{border-radius:0}.seg button.on{background:var(--ac);border-color:var(--ac)}
 :is(a,button).btn{border-radius:0;background:var(--ac)}:is(a,button).btn.alt{color:#d99b79;border-color:#a95732}
