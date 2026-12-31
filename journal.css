@@ -26,11 +26,26 @@ main h1,main h2,summary .headline {
   grid-template-columns:minmax(0,2.1fr) minmax(292px,1fr);
   gap:clamp(28px,4vw,70px);
 }
+@font-face{font-family:Newsreader;src:url('journal-fonts/newsreader-latin-standard-italic.woff2') format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
 .masthead {align-items:end;margin-bottom:24px}
+.masthead-title {justify-self:start;width:max-content;max-width:100%}
+.masthead-signature {
+  display:block;
+  width:max-content;
+  margin:clamp(-18px,-1vw,-4px) 0 0 auto;
+  font:italic 400 clamp(21px,2.35vw,38px)/1.1 var(--display);
+}
 main h1 {font-size:clamp(102px,12.8vw,206px);line-height:.87;letter-spacing:-.045em}
 :lang(ru) main h1 {font-size:clamp(78px,10.6vw,170px);line-height:1.12}
 .masthead p,.intro,.lead,article p {font-size:clamp(16px,1.23vw,20px);line-height:1.5;text-wrap:pretty}
-.masthead p {max-width:38ch;padding-bottom:8px}
+.masthead p {max-width:38ch;text-wrap:balance}
+html[lang="ru"] .journal-intro > [lang="en"],
+html[lang="en"] .journal-intro > [lang="ru"] {display:none}
+.journal-intro span span {display:inline-block}
+@media(min-width:851px){
+  .masthead {grid-template-columns:minmax(0,1fr) minmax(300px,40%)}
+  .masthead p {justify-self:end;text-align:right;padding-bottom:.25em}
+}
 .sections,.credit,.stamp {
   display:flex;
   align-items:center;
