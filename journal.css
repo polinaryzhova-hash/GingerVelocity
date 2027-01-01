@@ -43,8 +43,12 @@ html[lang="ru"] .journal-intro > [lang="en"],
 html[lang="en"] .journal-intro > [lang="ru"] {display:none}
 .journal-intro span span {display:inline-block}
 @media(min-width:851px){
-  .masthead {grid-template-columns:minmax(0,1fr) minmax(300px,40%)}
-  .masthead p {justify-self:end;text-align:right;padding-bottom:.25em}
+  .masthead {grid-template-columns:minmax(0,1fr) minmax(300px,40%);row-gap:0}
+  .masthead-title {display:grid;grid-row:1 / 3;grid-template-rows:subgrid}
+  .masthead p {grid-area:1 / 2;align-self:center;justify-self:end;text-align:right}
+  /* Align to the visible letters within each typeface’s line box. */
+  html[lang="en"] .masthead p {transform:translateY(max(-28px,-1.72vw))}
+  html[lang="ru"] .masthead p {transform:translateY(max(-7px,-.4vw))}
 }
 .sections,.credit,.stamp {
   display:flex;
@@ -85,6 +89,7 @@ summary::-webkit-details-marker {display:none}
 .stamp {justify-content:space-between;gap:10px;font-size:11px;margin-bottom:12px}
 .headline {display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 summary .headline {font-size:clamp(24px,2.1vw,36px);line-height:1.14;letter-spacing:-.025em}
+#legal-vn-minimum-wages-2027 .headline {color:#964342}
 .headline::after {content:'+';font:400 22px/1 Arial;color:var(--orange)}
 details[open] .headline::after {content:'−'}
 details[open] summary {padding-bottom:14px}

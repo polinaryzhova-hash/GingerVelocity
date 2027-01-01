@@ -6,12 +6,75 @@
  *   country:'VN'|'TH',
  *   published:string, // YYYY-MM-DD
  *   effective:string|null, // YYYY-MM-DD or null if unspecified
+ *   planned?:boolean, // provisional start date
  *   source?:string, // single official document URL
  *   sources?:string[], // official document first, then clarifications
  *   en:LegalCopy, ru:LegalCopy
  * }>}
  */
 const legalWatch = [
+  {
+    "id": "vn-minimum-wages-2027",
+    "country": "VN",
+    "published": "2027-01-01",
+    "effective": "2027-01-01",
+    "sources": [
+      "https://chinhphu.vn/?classid=1&docid=220166&pageid=27160&typegroupid=4",
+      "https://xaydungchinhsach.chinhphu.vn/tu-01-01-2027-luong-toi-thieu-vung-tang-muc-dong-bhxh-bhyt-bhtn-thay-doi-the-nao-11926122517354808.htm"
+    ],
+    "ru": {
+      "topic": "Трудовое законодательство",
+      "title": "Во Вьетнаме повышается минимальная зарплата",
+      "status": "Вступило в силу",
+      "summary": "С 1 января 2027 года действует Постановление № 399/2026/NĐ-CP от 2 ноября 2026 года. Месячный минимум: I зона – 5,70 млн донгов, II – 5,08 млн, III – 4,45 млн, IV – 4,04 млн.",
+      "impact": "Ресторанам и отелям необходимо пересмотреть ФОТ, трудовые договоры, почасовые ставки и базу для обязательных страховых взносов. Ставка зависит от места расположения заведения.",
+      "sourceLabels": [
+        "Постановление № 399/2026/NĐ-CP",
+        "Разъяснение о страховых взносах"
+      ]
+    },
+    "en": {
+      "topic": "Employment",
+      "title": "Vietnam raises regional minimum wages",
+      "status": "In force",
+      "summary": "Decree No. 399/2026/NĐ-CP, issued on 2 November 2026, took effect on 1 January 2027. Monthly minimum wages are now VND 5.70 million (Region I), 5.08 million (II), 4.45 million (III) and 4.04 million (IV).",
+      "impact": "Restaurants and hotels should review payroll, employment contracts, hourly rates and the applicable salary bases for compulsory insurance. The relevant region depends on the location of the establishment.",
+      "sourceLabels": [
+        "Official decree No. 399/2026/NĐ-CP",
+        "Official guidance on insurance contributions"
+      ]
+    }
+  },
+  {
+    "id": "th-nightlife-excise-2027",
+    "country": "TH",
+    "published": "2026-12-29",
+    "effective": "2027-01-01",
+    "planned": true,
+    "sources": [
+      "https://www.thaigov.go.th/uploads/document/212/2026/12/pdf/20261229170003_5075.pdf#page=5"
+    ],
+    "ru": {
+      "topic": "Налогообложение",
+      "title": "Таиланд планирует сохранить льготный акциз 5% для ночных заведений на 2027 год",
+      "status": "Анонсировано",
+      "summary": "Минфин представил кабмину продление льготной ставки акциза с обычных 10% до 5% для зарегистрированных развлекательных заведений категории 17.01, включая соответствующие требованиям ночные клубы, пабы, бары и коктейльные лаунжи. Планируемый период – с 1 января по 31 декабря 2027 года. Публикацию окончательного нормативного акта пока не удалось подтвердить.",
+      "impact": "Владельцы ночных заведений могут сохранить существенную налоговую льготу. Она не распространяется автоматически на все рестораны. Перед изменением расчётов следует проверить категорию заведения и окончательный нормативный акт.",
+      "sourceLabels": [
+        "Итоги заседания кабинета министров Таиланда, 29 декабря 2026 года, с. 5"
+      ]
+    },
+    "en": {
+      "topic": "Taxation",
+      "title": "Thailand plans to retain the 5% excise tax rate for nightlife venues in 2027",
+      "status": "Announced",
+      "summary": "The Cabinet’s 29 December meeting summary confirms that the Ministry of Finance plans to extend the reduced excise rate from the standard 10% to 5% for registered entertainment venues under category 17.01, including qualifying nightclubs, pubs, bars and cocktail lounges, through 31 December 2027. The planned start date is 1 January 2027. Publication of the implementing regulation has not yet been verified.",
+      "impact": "Affected nightlife operators may retain a significant tax benefit. Ordinary restaurants are not automatically eligible. Confirm the applicable classification and final implementing regulation before adjusting tax calculations.",
+      "sourceLabels": [
+        "Thai Cabinet meeting summary, 29 December 2026, p. 5"
+      ]
+    }
+  },
   {
     "id": "vn-vat-2027",
     "country": "VN",

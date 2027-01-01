@@ -3,7 +3,7 @@
   const labels = [...document.querySelectorAll('[data-i]')].map(node => [node, node.textContent]);
   const en = {
     title: document.title, description: $('meta[name=description]').content,
-    permalink: 'Direct link', published: 'Published', effective: 'Effective', unknown: 'Not specified',
+    permalink: 'Direct link', published: 'Published', effective: 'Effective', planned: 'Planned start date', unknown: 'Not specified',
     impact: 'What this means for HoReCa', source: 'Official source',
     empty: 'No updates yet.', menu: 'Menu', country: 'Country', home: 'Ginger Velocity home'
   };
@@ -19,7 +19,7 @@
     first: 'Куинён всё чаще называют следующим Нячангом. Я решила съездить туда на разведку и посмотреть, как обстоят дела на месте.',
     watch: 'Правовые новости', watchIntro: 'Важные изменения законодательства Вьетнама и Таиланда и их значение для бизнеса в сфере HoReCa.',
     all: 'Все страны', VN: 'Вьетнам', TH: 'Таиланд', country: 'Страна',
-    published: 'Дата публикации', effective: 'Вступление в силу', unknown: 'Не указано',
+    published: 'Дата публикации', effective: 'Вступление в силу', planned: 'Планируемая дата начала', unknown: 'Не указано',
     impact: 'Что это значит для HoReCa', source: 'Первоисточник',
     empty: 'Пока нет новостей.', menu: 'Меню', home: 'Ginger Velocity – на главную'
   };
@@ -65,7 +65,7 @@
     const stamp = element('span', '', 'stamp');
     stamp.append(element('span', name), date(item.published));
     summary.append(stamp, element('span', copy.title, 'headline'));
-    const dates = element('p', ui.effective + ': ', 'dates');
+    const dates = element('p', (item.planned ? ui.planned : ui.effective) + ': ', 'dates');
     dates.append(date(item.effective));
     const impact = document.createElement('p');
     impact.append(element('strong', ui.impact + ': '), copy.impact);
